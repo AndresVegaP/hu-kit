@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Azure DevOps para el kit HU por REST: lee la HU y escribe tasks, estados, story points, comentarios y test
-// cases. Sin LLM y sin dependencias (Node >= 20, fetch). Vive en el plugin `hu` (<plugin>/scripts/ado.mjs).
+// cases. Sin LLM y sin dependencias (Node >= 26, fetch). Vive en el plugin `hu` (<plugin>/scripts/ado.mjs).
 //
 // Lectura:
 //   node <plugin>/scripts/ado.mjs check

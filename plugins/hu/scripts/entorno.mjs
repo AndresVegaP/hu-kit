@@ -4,7 +4,7 @@
 //
 //   node <plugin>/scripts/entorno.mjs [--config <archivo>]
 //
-// Revisa, en este orden: node (>= 20), git, gh (y si tiene sesión), az (y si tiene sesión), bru (Bruno CLI),
+// Revisa, en este orden: node (>= 26), git, gh (y si tiene sesión), az (y si tiene sesión), bru (Bruno CLI),
 // sql (SQLcl >= 25.2), oasdiff, dotnet (>= 10) y pwsh (PowerShell >= 7). Cada herramienta sale como
 // {nombre, presente, version, necesariaPara, ok, minimo, ruta, instalar, sesion?}. `ok` es presente y con la
 // versión mínima; la sesión va aparte. No ejecuta nada interactivo: stdin cerrado y un timeout por comando.
@@ -364,11 +364,14 @@ const HERRAMIENTAS = [
 
 const VARIABLES_PAT = ['HU_ADO_PAT', 'AZURE_DEVOPS_EXT_PAT'];
 
+// Versión mínima de Node del kit (la misma que engines en package.json y que el CI).
+export const NODE_MINIMO = '26';
+
 function revisarNode() {
   const version = process.versions.node;
-  const ok = compararVersiones(version, '20') >= 0;
+  const ok = compararVersiones(version, NODE_MINIMO) >= 0;
   return {
-    nombre: 'node', presente: true, version, necesariaPara: 'todos los scripts del kit', ok, minimo: '20',
+    nombre: 'node', presente: true, version, necesariaPara: 'todos los scripts del kit', ok, minimo: NODE_MINIMO,
     ruta: process.execPath, instalar: instalar('winget install --id OpenJS.NodeJS.LTS -e', 'https://nodejs.org'),
   };
 }
@@ -424,7 +427,7 @@ function avisosDe(herramientas, ado, datos) {
   const avisos = [];
   const por = Object.fromEntries(herramientas.map((h) => [h.nombre, h]));
   const falta = (h) => `${h.nombre} no está en el PATH: hace falta para ${h.necesariaPara}. Instálalo con: ${h.instalar}.`;
-  if (!por.node.ok) avisos.push(`Node ${por.node.version}: el kit necesita Node 20 o superior (${por.node.instalar}).`);
+  if (!por.node.ok) avisos.push(`Node ${por.node.version}: el kit necesita Node ${NODE_MINIMO} o superior (${por.node.instalar}).`);
   for (const h of herramientas.filter((x) => x.nombre !== 'node')) {
     if (!h.presente) { avisos.push(falta(h)); continue; }
     if (h.detalle) avisos.push(`${h.nombre}: ${h.detalle}.`);

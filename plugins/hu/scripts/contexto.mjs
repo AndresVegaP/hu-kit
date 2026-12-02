@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Contexto determinista de una HU en el repo abierto: la parte del preanálisis y del análisis que no necesita
-// un LLM. Sin dependencias (Node >= 20). Solo lectura: no hace fetch, no cambia de rama y no escribe nada.
+// un LLM. Sin dependencias (Node >= 26). Solo lectura: no hace fetch, no cambia de rama y no escribe nada.
 //
 //   node <plugin>/scripts/contexto.mjs <huId> [--hu-json <archivo>] [--base <ref>] [--root <dir>] [--config <archivo>]
 //

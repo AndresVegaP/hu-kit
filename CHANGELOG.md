@@ -11,7 +11,7 @@ Primera versión pública. El kit lleva una historia de usuario de Azure DevOps 
 - `/hu:repo-preparar`: perfil del repo.
 - `/hu:gate`: gate determinista.
 
-**Scripts** (Node 20 o superior, sin dependencias)
+**Scripts** (Node 26 o superior, sin dependencias)
 - `ado.mjs`: lectura y escritura en Azure DevOps por REST. Escribe tasks, estados, story points, comentarios y test cases en el plan y la suite. Todas las escrituras pasan por el filtro de publicación y aceptan `--dry-run`.
 - `pr.mjs`: PR, estado, hilos y respuestas en GitHub, con `gh`.
 - `gate.mjs`:

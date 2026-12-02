@@ -115,7 +115,7 @@ Si una IA o un equipo va a adaptar el kit a repos internos, estos son los puntos
 
 ```
 .github/plugin/marketplace.json   Catálogo del marketplace "hu-kit"
-.github/workflows/tests.yml       CI: npm test en Ubuntu y Windows, con Node 20 y 22
+.github/workflows/tests.yml       CI: npm test en Ubuntu y Windows, con Node 26
 plugins/
   hu/                             Plugin principal
     plugin.json
@@ -148,7 +148,7 @@ tests/                            Tests del kit (node:test, sin dependencias)
 
 ## Requisitos
 
-- **Siempre:** Node.js 20 o superior y Git en la máquina del dev. El Node de los contenedores de los servicios no importa. Además, VS Code 1.142 o superior con GitHub Copilot, o la Copilot CLI (que en Windows necesita PowerShell 7).
+- **Siempre:** Node.js 26 o superior y Git en la máquina del dev. El Node de los contenedores de los servicios no importa. Además, VS Code 1.142 o superior con GitHub Copilot, o la Copilot CLI (que en Windows necesita PowerShell 7).
 - **Según el paso:**
   - ADO: `az` o un PAT;
   - PR: `gh`;

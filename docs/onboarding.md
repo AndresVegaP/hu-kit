@@ -34,7 +34,7 @@ Mientras `equipo.json` no esté listo, cada dev puede usar `HU_ADO_ORG` y `HU_AD
 
 **Requisitos:**
 
-- Node.js 20 o superior en la máquina del dev. El Node de las imágenes de los servicios (por ejemplo `node26-alpine`) no importa: el kit no corre dentro del contenedor.
+- Node.js 26 o superior en la máquina del dev. El Node de las imágenes de los servicios (por ejemplo `node26-alpine`) no importa: el kit no corre dentro del contenedor.
 - Git.
 - VS Code 1.142 o superior con GitHub Copilot.
 - Para la Copilot CLI en Windows, además PowerShell 7.

@@ -7,12 +7,15 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   ErrorKit, redactar, parseArgs, dato, leerEquipo, extraerVersion, compararVersiones, buscarEjecutable, ejecutar,
-  ejecutarAsync, revisarEntorno,
+  ejecutarAsync, revisarEntorno, NODE_MINIMO,
 } from '../plugins/hu/scripts/entorno.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ENTORNO = resolve(HERE, '../plugins/hu/scripts/entorno.mjs');
 const WIN = process.platform === 'win32';
+// En una máquina con un Node anterior al mínimo, entorno.mjs avisa (y ok es false): lo esperado depende de eso.
+const NODE_OK = compararVersiones(process.versions.node, NODE_MINIMO) >= 0;
+const sinAvisoDeNode = (avisos) => avisos.filter((a) => !a.startsWith(`Node ${process.versions.node}:`));
 const ORDEN = ['node', 'git', 'gh', 'az', 'bru', 'sql', 'oasdiff', 'dotnet', 'pwsh'];
 const PAT_FALSO = 'pat-de-prueba-que-no-es-real-1234567890';
 
@@ -224,12 +227,12 @@ test('con todo instalado, sesiones y ADO configurado: ok y sin avisos', () => {
   const cfg = config(CONFIG_COMPLETA);
   const r = correr(['--config', cfg], entorno(h.dir, { HU_ADO_PAT: PAT_FALSO }));
   assert.equal(r.code, 0, r.stdout + r.stderr);
-  assert.equal(r.json.ok, true);
+  assert.equal(r.json.ok, NODE_OK);
   assert.equal(r.json.plataforma, `${process.platform}-${process.arch}`);
   assert.deepEqual(r.json.herramientas.map((x) => x.nombre), ORDEN);
   for (const x of r.json.herramientas) {
     assert.equal(x.presente, true, x.nombre);
-    assert.equal(x.ok, true, x.nombre);
+    assert.equal(x.ok, x.nombre === 'node' ? NODE_OK : true, x.nombre);
     assert.equal(typeof x.necesariaPara, 'string', x.nombre);
     assert.ok(x.necesariaPara.length > 5, x.nombre);
     assert.equal(typeof x.instalar, 'string', x.nombre);
@@ -246,7 +249,8 @@ test('con todo instalado, sesiones y ADO configurado: ok y sin avisos', () => {
   assert.equal(t.sql.minimo, '25.2');
   assert.equal(t.dotnet.minimo, '10');
   assert.deepEqual(r.json.ado, { configurado: true, faltan: [], organizacion: 'org-prueba', proyecto: 'Proyecto HU', autenticacion: 'pat', variable: 'HU_ADO_PAT', config: cfg });
-  assert.deepEqual(r.json.avisos, []);
+  assert.deepEqual(sinAvisoDeNode(r.json.avisos), []);
+  assert.equal(r.json.avisos.length, NODE_OK ? 0 : 1);
   // Ni el token ni la cuenta de gh salen en el JSON.
   assert.doesNotMatch(r.stdout, new RegExp(PAT_FALSO));
   assert.doesNotMatch(r.stdout, /dev-prueba/);
@@ -288,7 +292,7 @@ test('sin sesión en gh ni en az: lo avisa y ADO queda sin autenticación', () =
   const h = herramientas(SIN_SESION);
   const r = correr(['--config', config(CONFIG_COMPLETA)], entorno(h.dir));
   assert.equal(r.code, 0, r.stdout + r.stderr);
-  assert.equal(r.json.ok, true); // node y git están: el resto se avisa
+  assert.equal(r.json.ok, NODE_OK); // con node y git, el resto se avisa
   const t = porNombre(r.json);
   assert.equal(t.gh.sesion, false);
   assert.equal(t.gh.ok, true); // la sesión va aparte de ok
@@ -329,7 +333,7 @@ test('versiones viejas, una herramienta que no es la esperada o que falla: ok fa
   });
   const r = correr(['--config', config(CONFIG_COMPLETA)], entorno(h.dir, { HU_ADO_PAT: PAT_FALSO }));
   assert.equal(r.code, 0, r.stdout + r.stderr);
-  assert.equal(r.json.ok, true);
+  assert.equal(r.json.ok, NODE_OK);
   const t = porNombre(r.json);
   assert.deepEqual([t.dotnet.presente, t.dotnet.version, t.dotnet.ok], [true, '8.0.404', false]);
   assert.deepEqual([t.sql.presente, t.sql.reconocida, t.sql.ok], [true, false, false]);

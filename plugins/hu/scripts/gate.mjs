@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Gate determinista: responde "¿esto está bien?" sin LLM y sin dependencias (Node >= 20).
+// Gate determinista: responde "¿esto está bien?" sin LLM y sin dependencias (Node >= 26).
 // Vive en el plugin `hu` del kit HU (<plugin>/scripts/gate.mjs) y trabaja sobre el repo abierto.
 // Viene de la fábrica Clean-Architecture_Agent (kit/.ai/scripts/gate.mjs).
 //

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Estimación de una HU para el kit HU: story points → días hábiles y fecha de término con el horario del
-// equipo. Sin LLM y sin dependencias (Node >= 20). La usan /hu:preanalisis y /hu:activar.
+// equipo. Sin LLM y sin dependencias (Node >= 26). La usan /hu:preanalisis y /hu:activar.
 //
 //   node <plugin>/scripts/estimar.mjs <sp> [--desde YYYY-MM-DD] [--hora HH:MM] [--config <archivo>]
 //        → {sp, dias, horas, inicio, finEstimado, diaFin, supuestos}

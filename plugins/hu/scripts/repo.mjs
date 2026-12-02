@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Contexto determinista del repositorio para los agentes: sin LLM y sin dependencias (Node >= 20).
+// Contexto determinista del repositorio para los agentes: sin LLM y sin dependencias (Node >= 26).
 // Vive en el plugin `hu` del kit HU (<plugin>/scripts/repo.mjs) y trabaja sobre el repo abierto.
 // Viene de la fábrica Clean-Architecture_Agent (kit/.ai/scripts/repo.mjs).
 //

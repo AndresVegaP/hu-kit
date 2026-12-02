@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Filtro de publicación del kit HU: decide si un texto se puede publicar en Azure DevOps, en un PR o en un
-// comentario. Sin LLM y sin dependencias (Node >= 20). Lo usan ado.mjs y pr.mjs antes de cualquier escritura:
+// comentario. Sin LLM y sin dependencias (Node >= 26). Lo usan ado.mjs y pr.mjs antes de cualquier escritura:
 // si el texto no pasa, el script no sale a la red.
 //
 //   node <plugin>/scripts/lib/publicable.mjs <archivo>   (o "-" o nada para leer stdin) [--config <equipo.json>]

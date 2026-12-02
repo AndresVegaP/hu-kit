@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Ramas de la HU para el kit HU (/hu:activar): nombre y creación, sin LLM y sin dependencias (Node >= 20).
+// Ramas de la HU para el kit HU (/hu:activar): nombre y creación, sin LLM y sin dependencias (Node >= 26).
 //
 //   node <plugin>/scripts/rama.mjs nombre <id> --titulo "<título>" [--tipo feature|dummy] [--config <archivo>]
 //        → {rama, base, tipo, recortada}. rama = prefijo + id + "_" + el título sin tildes ni símbolos, en

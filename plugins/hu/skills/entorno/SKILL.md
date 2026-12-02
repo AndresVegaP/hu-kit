@@ -36,7 +36,7 @@ Usa la ruta absoluta que aparece en tu contexto como "Base directory for this sk
 
 5. **Avisos.** Si `avisos` no está vacío, cópialos en una lista, tal cual. Para instalar lo que falta, cita el campo `instalar` de esa herramienta como el comando que **puede correr el dev**, no tú.
 
-6. **Cierre.** Si `ok` es false, di que falta algo obligatorio (Node 20 o superior, o git) y que el kit no funciona hasta resolverlo. Si `ok` es true, di qué comandos del kit quedan sin poder usarse por lo que falta, según `necesariaPara`. Por ejemplo: sin `gh` no hay `/hu:entregar` ni `/hu:pr`; sin `bru` no hay Bruno en `/hu:dev` ni `/hu:qa`.
+6. **Cierre.** Si `ok` es false, di que falta algo obligatorio (Node 26 o superior, o git) y que el kit no funciona hasta resolverlo. Si `ok` es true, di qué comandos del kit quedan sin poder usarse por lo que falta, según `necesariaPara`. Por ejemplo: sin `gh` no hay `/hu:entregar` ni `/hu:pr`; sin `bru` no hay Bruno en `/hu:dev` ni `/hu:qa`.
 
 ## Reglas
 
