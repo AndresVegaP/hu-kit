@@ -656,9 +656,9 @@ function ghFalso(escenario) {
     chmodSync(join(dir, 'gh'), 0o755);
   }
   writeFileSync(join(dir, 'escenario.json'), JSON.stringify(escenario));
-  // El PATH de la máquina sin la carpeta del gh real, si lo hay: el falso va primero y es el único.
-  const sinGh = String(process.env.PATH ?? '').split(delimiter).filter((d) => d && !['gh', 'gh.exe', 'gh.cmd'].some((n) => existsSync(join(d, n))));
-  return { ...ENV, PATH: [dir, ...sinGh].join(delimiter), GH_FALSO_ESCENARIO: join(dir, 'escenario.json'), GH_FALSO_LOG: join(dir, 'llamadas.jsonl') };
+  // El gh falso va primero en el PATH y así tapa al real. No se sacan carpetas del PATH: en Linux el gh real
+  // vive en /usr/bin, junto con git y sh.
+  return { ...ENV, PATH: [dir, process.env.PATH ?? ''].join(delimiter), GH_FALSO_ESCENARIO: join(dir, 'escenario.json'), GH_FALSO_LOG: join(dir, 'llamadas.jsonl') };
 }
 
 test('entregada: un PR registrado que se cerró sin merge da paso al PR abierto o fusionado de la rama', { skip: noGit }, () => {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawnSync, execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -132,4 +132,27 @@ test('terminal parada en API_repo: encuentra el perfil de repo_x y deja el basel
   const fromRoot = lint(ws, '--spec', 'API_repo/openapi/api.yaml');
   assert.equal(fromRoot.code, 0);
   assert.equal(fromRoot.json.counts.baselined, 7);
+}));
+
+// Spectral no resuelve los $ref de un documento cuya ruta tiene «~» (lo lee como escape de JSON Pointer):
+// marcaría todos los components como sin usar. Pasó en el CI de Windows: la carpeta temporal del runner tiene un nombre corto 8.3 (RUNNER~1).
+test('una ruta con «~» real en el nombre da config-error claro, no resultados falsos', () => withTmp((cwd) => {
+  const dir = join(cwd, 'repo~1');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'api.yaml'), readFileSync(TEMPLATE, 'utf8'));
+  const r = lint(dir, '--spec', 'api.yaml');
+  assert.equal(r.code, 2);
+  assert.equal(r.json.status, 'config-error');
+  assert.match(r.json.error, /tiene «~»/);
+}));
+
+test('Windows: desde una carpeta con nombre corto 8.3 (RUNNER~1) el lint da lo mismo que con la ruta larga', { skip: process.platform !== 'win32' && 'solo Windows' }, (t) => withTmp((cwd) => {
+  const largo = join(cwd, 'carpeta con espacio');
+  mkdirSync(largo, { recursive: true });
+  writeFileSync(join(largo, 'api.yaml'), readFileSync(TEMPLATE, 'utf8'));
+  const corto = execSync(`cmd /c for %I in ("${largo}") do @echo %~sI`, { encoding: 'utf8' }).trim();
+  if (!corto.includes('~')) { t.skip('el volumen no tiene nombres cortos 8.3'); return; }
+  const r = lint(corto, '--spec', 'api.yaml');
+  assert.equal(r.code, 0, JSON.stringify(r.json));
+  assert.equal(r.json.status, 'pass');
 }));

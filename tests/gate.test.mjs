@@ -1768,3 +1768,18 @@ test('coverage: con coverage/ en .gitignore y la carpeta presente, el gate y la 
   assert.equal(conVersionado.code, 0, conVersionado.stdout);
   assert.equal(gate(ws, ['--fingerprint', '--rev', 'HEAD']).json.tree, gate(ws, ['--fingerprint', '--rev', 'HEAD~1']).json.tree, 'el reporte versionado no cuenta en la huella del commit');
 });
+
+// Racy git: el gate copia el índice real a uno temporal. Si la copia no conserva la fecha del índice, git
+// confía en stat y no ve un archivo reescrito con el mismo tamaño en el mismo segundo del commit: la huella
+// saldría igual a la del commit y la guardia de push dejaría pasar un cambio sin verificar (pasó en el CI de Linux).
+test('huella: un archivo reescrito con el mismo tamaño justo después del commit cambia la huella', { skip: noGit }, () => {
+  const ws = fixture({ '.ai/repo-profile.json': profile(), 'app/package.json': '{}', 'app/src/a.ts': 'export const a = 1;\n' });
+  gitRepo(ws);
+  const delCommit = gate(ws, ['--fingerprint', '--rev', 'HEAD']).json.tree;
+  for (let i = 2; i <= 6; i++) {
+    writeFileSync(join(ws, 'app/src/a.ts'), `export const a = ${i};\n`); // mismo tamaño, enseguida
+    const r = gate(ws, ['--fingerprint']);
+    assert.equal(r.code, 0, r.stdout + r.stderr);
+    assert.notEqual(r.json.tree, delCommit, `vuelta ${i}: la huella no vio el cambio`);
+  }
+});

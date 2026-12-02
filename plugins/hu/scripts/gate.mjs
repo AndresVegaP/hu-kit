@@ -60,7 +60,7 @@
 //
 // Se puede importar sin ejecutar la CLI (los tests usan el comparador de contratos y los lectores de cobertura).
 
-import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync, mkdtempSync, rmSync, copyFileSync, accessSync, realpathSync, constants } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync, mkdtempSync, rmSync, copyFileSync, accessSync, realpathSync, utimesSync, constants } from 'node:fs';
 import { join, relative, resolve, sep, posix, dirname, isAbsolute, delimiter, extname } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -545,13 +545,23 @@ function quitarExcluidos(root, excludes, env) {
 // de trabajo equivale a lo que dejaría un `git add -A` + commit; para un commit (`rev`), a su contenido. Si el
 // gate verificó el árbol de trabajo y después se commitea tal cual, los dos ids coinciden. Usa un índice
 // temporal propio (el real no se toca); como `git add`, deja en .git/objects los blobs y árboles que calcula.
+// Copia el índice de git conservando su fecha. Git usa la fecha del índice para reconocer las entradas
+// "racy" (archivos cambiados en el mismo segundo en que se escribió el índice) y comparar su contenido. Una
+// copia con fecha nueva hace que git confíe en stat y no vea un archivo reescrito con el mismo tamaño en ese
+// segundo: la huella saldría igual a la del commit sin el cambio, y la guardia de push lo dejaría pasar.
+function copiarIndice(origen, destino) {
+  copyFileSync(origen, destino);
+  const st = statSync(origen);
+  utimesSync(destino, st.atime, st.mtime);
+}
+
 function contentTree(root, excludes, tmp, { rev = null, baseIndex = null } = {}) {
   const env = { GIT_INDEX_FILE: join(tmp, rev ? 'rev-index' : 'tree-index') };
   if (rev) {
     const r = git(root, ['read-tree', rev], { env });
     if (!r.ok) return { error: `git read-tree falló: ${r.lastError}` };
   } else {
-    if (baseIndex && existsSync(baseIndex)) copyFileSync(baseIndex, env.GIT_INDEX_FILE);
+    if (baseIndex && existsSync(baseIndex)) copiarIndice(baseIndex, env.GIT_INDEX_FILE);
     const a = git(root, ['add', '-A', '--', '.'], { env });
     if (!a.ok) return { error: `git add falló: ${a.lastError}` };
   }
@@ -629,7 +639,7 @@ function gitContext(root, flags, excludes, { fingerprintOnly = false, ramas = nu
     const index = join(tmp, 'index');
     const realIndex = git(root, ['rev-parse', '--git-path', 'index']);
     const realIndexAbs = realIndex.ok ? resolve(root, realIndex.out.trim()) : null;
-    if (realIndexAbs && existsSync(realIndexAbs)) copyFileSync(realIndexAbs, index);
+    if (realIndexAbs && existsSync(realIndexAbs)) copiarIndice(realIndexAbs, index);
     const env = { GIT_INDEX_FILE: index };
     // Sin las exclusiones (ver quitarExcluidos); en `git diff` sí van.
     const ita = git(root, ['add', '--intent-to-add', '--', '.'], { env });

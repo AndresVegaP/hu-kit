@@ -16,7 +16,7 @@
 //
 // Salida: JSON compacto en stdout. Exit 0 pasa · 1 hay violaciones que bloquean · 2 error de configuración.
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, realpathSync } from 'node:fs';
 import { dirname, join, resolve, basename, extname, relative, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -44,6 +44,11 @@ function parseArgs(argv) {
   return flags;
 }
 
+// Ruta real y larga. En Windows expande los nombres cortos 8.3 (por ejemplo RUNNER~1): Spectral no resuelve
+// los $ref de un documento cuya ruta tiene «~», porque lo lee como escape de JSON Pointer (~1 = /, ~0 = ~),
+// y entonces marca todos los components como sin usar y las zonas salen mal.
+const canonica = (p) => { try { return realpathSync.native(p); } catch { return resolve(p); } };
+
 const list = (v) => (v === undefined || v === true ? [] : [].concat(v));
 const toPosix = (p) => p.split(sep).join('/');
 
@@ -56,7 +61,7 @@ function done(obj, code) {
 }
 
 function findUp(start, rel) {
-  let dir = resolve(start);
+  let dir = canonica(start);
   for (;;) {
     const candidate = join(dir, rel);
     if (existsSync(candidate)) return candidate;
@@ -100,7 +105,7 @@ function runSpectral(spec, ruleset) {
 // Perfil: --profile explícito, o el primero hacia arriba desde el cwd o desde el spec.
 function loadZones(flags, specs) {
   if (typeof flags.profile === 'string') {
-    const abs = resolve(flags.profile);
+    const abs = canonica(flags.profile);
     if (!existsSync(abs)) done({ status: 'config-error', error: `No existe el perfil ${flags.profile}` }, 2);
     return readZones(abs);
   }
@@ -111,7 +116,7 @@ function loadZones(flags, specs) {
     const proposed = findUp(start, '.ai/repo-profile.proposed.json');
     if (proposed) done({ status: 'config-error', error: `Solo hay un perfil propuesto (${toPosix(proposed)}); un humano debe confirmarlo antes de lintear por zonas.` }, 2);
   }
-  return { strict: [], legacy: [], workspace: process.cwd(), profile: null };
+  return { strict: [], legacy: [], workspace: canonica(process.cwd()), profile: null };
 }
 
 function readZones(abs) {
@@ -156,12 +161,18 @@ const flags = parseArgs(process.argv.slice(2));
 const zones = loadZones(flags, list(flags.spec));
 const inWorkspace = (p) => {
   const fromCwd = resolve(p);
-  return existsSync(fromCwd) ? fromCwd : resolve(zones.workspace, p);
+  return canonica(existsSync(fromCwd) ? fromCwd : resolve(zones.workspace, p));
 };
 const specs = list(flags.spec).map(inWorkspace);
 if (!specs.length) done({ status: 'config-error', error: 'Falta --spec <archivo OpenAPI>' }, 2);
 const failOn = flags['fail-on'] === 'error' ? 0 : 1;
-const ruleset = typeof flags.ruleset === 'string' ? resolve(flags.ruleset) : DEFAULT_RULESET;
+const ruleset = canonica(typeof flags.ruleset === 'string' ? resolve(flags.ruleset) : DEFAULT_RULESET);
+// Con un «~» que sigue ahí después de canonica (es parte real del nombre), Spectral daría resultados falsos.
+for (const p of [...specs, ruleset]) {
+  if (p.includes('~')) {
+    done({ status: 'config-error', error: `La ruta ${p} tiene «~». Spectral no resuelve los $ref en esas rutas (los lee como escapes de JSON Pointer), así que el lint daría resultados falsos. Mueve el repo o el plugin a una carpeta sin «~».` }, 2);
+  }
+}
 const strict = [...zones.strict, ...list(flags['strict-prefix']).map(unMsys)];
 const legacy = [...zones.legacy, ...list(flags['legacy-prefix']).map(unMsys)];
 const max = Number(flags.max ?? 40);
