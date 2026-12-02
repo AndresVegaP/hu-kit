@@ -1,0 +1,5 @@
+{"data":{"repository":{"pullRequest":{"reviewThreads":{"pageInfo":{"hasNextPage":false,"endCursor":null},"nodes":[
+  {"id":"PRRT_kwDOAbc003","isResolved":false,"isOutdated":true,"path":"tests/Clientes.Tests/AltaClienteTests.cs","line":null,"originalLine":40,"comments":{"nodes":[
+    {"author":null,"body":"Falta el caso del documento repetido."}
+  ]}}
+]}}}}}

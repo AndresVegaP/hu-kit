@@ -1,0 +1,15 @@
+{
+  "name": "hu-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kit HU: marketplace de Agent Plugins para trabajar historias de usuario de Azure DevOps con GitHub Copilot. Este package.json solo sirve para correr los tests del kit.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AndresVegaP/hu-kit.git"
+  },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test"
+  }
+}

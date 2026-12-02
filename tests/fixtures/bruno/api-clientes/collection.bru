@@ -1,0 +1,19 @@
+headers {
+  x-application-id: api-clientes
+}
+
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+vars:pre-request {
+  version: v1
+}
+
+docs {
+  Colección de la API de clientes.
+}

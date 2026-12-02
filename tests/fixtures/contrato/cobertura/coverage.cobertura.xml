@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<coverage line-rate="0.8571" branch-rate="0.5" version="1.9" timestamp="1764150000" lines-covered="12" lines-valid="14" branches-covered="1" branches-valid="2">
+  <sources>
+    <source>/repo/src/</source>
+  </sources>
+  <packages>
+    <package name="CleanArchitecture.Domain" line-rate="0.8571" branch-rate="0.5" complexity="3">
+      <classes>
+        <class name="CleanArchitecture.Domain.Orders.Order" filename="CleanArchitecture.Domain/Orders/Order.cs" line-rate="0.8571" branch-rate="0.5" complexity="3">
+          <methods>
+            <method name="Place" signature="()" line-rate="0.8" branch-rate="0.5" complexity="2">
+              <lines>
+                <line number="12" hits="3" branch="false" />
+                <line number="13" hits="3" branch="true" condition-coverage="50% (1/2)" />
+                <line number="14" hits="0" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="8" hits="5" branch="false" />
+            <line number="9" hits="5" branch="false" />
+            <line number="10" hits="5" branch="false" />
+            <line number="12" hits="3" branch="false" />
+            <line number="13" hits="3" branch="true" condition-coverage="50% (1/2)" />
+            <line number="14" hits="0" branch="false" />
+            <line number="15" hits="3" branch="false" />
+            <line number="20" hits="2" branch="false" />
+            <line number="21" hits="2" branch="false" />
+            <line number="22" hits="2" branch="false" />
+            <line number="23" hits="0" branch="false" />
+            <line number="24" hits="2" branch="false" />
+            <line number="30" hits="1" branch="false" />
+            <line number="31" hits="1" branch="false" />
+          </lines>
+        </class>
+      </classes>
+    </package>
+  </packages>
+</coverage>

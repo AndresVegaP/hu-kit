@@ -1,0 +1,11 @@
+{
+  "ado": { "organization": "org-prueba", "project": "Proyecto HU" },
+  "ramas": {
+    "feature": { "prefijo": "feature/", "base": "develop" },
+    "dummy": { "prefijo": "dummy/", "base": "main" },
+    "largoMaximo": 60
+  },
+  "pr": { "base": "develop" },
+  "publicacion": { "frasesProhibidas": ["como modelo de lenguaje", "según mi contexto"] },
+  "calidad": { "sonarUrl": null, "veracodeUrl": null, "qaUrlBase": null }
+}

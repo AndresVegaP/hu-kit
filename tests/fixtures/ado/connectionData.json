@@ -1,0 +1,29 @@
+{
+  "authenticatedUser": {
+    "id": "6b2f9d3e-0000-4000-8000-000000000001",
+    "descriptor": "Microsoft.IdentityModel.Claims.ClaimsIdentity;ejemplo.com\\ana.perez@ejemplo.com",
+    "subjectDescriptor": "aad.NmIyZjlkM2UtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAx",
+    "providerDisplayName": "Ana Pérez",
+    "isActive": true,
+    "properties": {
+      "Account": { "$type": "System.String", "$value": "ana.perez@ejemplo.com" }
+    },
+    "resourceVersion": 2,
+    "metaTypeId": 0
+  },
+  "authorizedUser": {
+    "id": "6b2f9d3e-0000-4000-8000-000000000001",
+    "descriptor": "Microsoft.IdentityModel.Claims.ClaimsIdentity;ejemplo.com\\ana.perez@ejemplo.com",
+    "providerDisplayName": "Ana Pérez",
+    "isActive": true
+  },
+  "instanceId": "9a8b7c6d-0000-4000-8000-0000000000aa",
+  "deploymentId": "9a8b7c6d-0000-4000-8000-0000000000bb",
+  "deploymentType": "hosted",
+  "locationServiceData": {
+    "serviceOwner": "00025394-6065-48ca-87d9-7f5672854ef7",
+    "defaultAccessMappingMoniker": "PublicAccessMapping",
+    "lastChangeId": 1,
+    "lastChangeId64": 1
+  }
+}

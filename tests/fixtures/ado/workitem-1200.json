@@ -1,0 +1,21 @@
+{
+  "id": 1200,
+  "rev": 3,
+  "fields": {
+    "System.Id": 1200,
+    "System.AreaPath": "Proyecto HU\\Pagos",
+    "System.TeamProject": "Proyecto HU",
+    "System.IterationPath": "Proyecto HU",
+    "System.WorkItemType": "Feature",
+    "System.State": "Active",
+    "System.Title": "Pagos en línea"
+  },
+  "relations": [
+    {
+      "rel": "System.LinkTypes.Hierarchy-Forward",
+      "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/workItems/1234",
+      "attributes": { "isLocked": false, "name": "Child" }
+    }
+  ],
+  "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/workItems/1200"
+}

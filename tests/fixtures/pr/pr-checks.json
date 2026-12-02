@@ -1,0 +1,6 @@
+[
+  {"name":"Build y tests","state":"SUCCESS","bucket":"pass","link":"https://dev.azure.com/org-prueba/Proyecto/_build/results?buildId=101","workflow":""},
+  {"name":"SonarQube Code Analysis","state":"FAILURE","bucket":"fail","link":"https://sonar.example.com/dashboard?id=api-clientes&pullRequest=42","workflow":""},
+  {"name":"Veracode","state":"PENDING","bucket":"pending","link":"","workflow":""},
+  {"name":"lint","state":"SKIPPED","bucket":"skipping","link":"https://github.com/org-prueba/api-clientes/actions/runs/7","workflow":"CI"}
+]

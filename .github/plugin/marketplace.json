@@ -1,0 +1,24 @@
+{
+  "name": "hu-kit",
+  "owner": {
+    "name": "AndresVegaP"
+  },
+  "metadata": {
+    "description": "Kit de agentes para llevar historias de usuario de Azure DevOps de punta a punta con GitHub Copilot.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "hu",
+      "description": "Plugin principal: agente hu-dev, subagentes de solo lectura, los comandos /hu:* del flujo completo (preanálisis a cierre), el gate determinista, la skill api-practices y los hooks que protegen secretos, BD, ADO, GitHub, tests aprobados y push.",
+      "version": "1.0.0",
+      "source": "./plugins/hu"
+    },
+    {
+      "name": "hu-oracle",
+      "description": "Opcional: servidor MCP de SQLcl (Oracle) con las conexiones guardadas del dev, para la CLI y la Copilot app (en VS Code sirve el MCP de la extensión SQL Developer). Requiere SQLcl 25.2 o superior en el PATH. La guardia de SQL de solo lectura del plugin hu aplica a los dos.",
+      "version": "1.0.0",
+      "source": "./plugins/hu-oracle"
+    }
+  ]
+}

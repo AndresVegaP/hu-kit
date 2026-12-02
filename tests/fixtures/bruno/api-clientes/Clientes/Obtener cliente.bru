@@ -1,0 +1,30 @@
+meta {
+  name: Obtener cliente
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/{{version}}/clientes/:id?incluir=contactos
+  body: none
+  auth: bearer
+}
+
+params:query {
+  incluir: contactos
+}
+
+params:path {
+  id: c-001
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.nombre: isString
+  res.responseTime: lt 2000
+  res.headers.content-type: contains application/json
+}

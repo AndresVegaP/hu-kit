@@ -1,0 +1,24 @@
+{
+  "id": 1235,
+  "rev": 2,
+  "fields": {
+    "System.Id": 1235,
+    "System.AreaPath": "Proyecto HU\\Pagos",
+    "System.TeamProject": "Proyecto HU",
+    "System.IterationPath": "Proyecto HU\\Sprint 26.4.3",
+    "System.WorkItemType": "Task",
+    "System.State": "To Do",
+    "System.Title": "Análisis de la HU 1234"
+  },
+  "relations": [
+    {
+      "rel": "System.LinkTypes.Hierarchy-Reverse",
+      "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/workItems/1234",
+      "attributes": { "isLocked": false, "name": "Parent" }
+    }
+  ],
+  "_links": {
+    "html": { "href": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_workitems/edit/1235" }
+  },
+  "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/workItems/1235"
+}

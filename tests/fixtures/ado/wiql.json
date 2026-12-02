@@ -1,0 +1,16 @@
+{
+  "queryType": "flat",
+  "queryResultType": "workItem",
+  "asOf": "2026-11-26T15:00:00.000Z",
+  "columns": [
+    { "referenceName": "System.Id", "name": "ID", "url": "https://dev.azure.com/miorg/_apis/wit/fields/System.Id" }
+  ],
+  "sortColumns": [
+    { "field": { "referenceName": "Microsoft.VSTS.Common.BacklogPriority", "name": "Backlog Priority" }, "descending": false }
+  ],
+  "workItems": [
+    { "id": 1240, "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/workItems/1240" },
+    { "id": 1234, "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/workItems/1234" },
+    { "id": 1260, "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/workItems/1260" }
+  ]
+}

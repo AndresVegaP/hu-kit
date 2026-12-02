@@ -1,0 +1,77 @@
+{
+  "id": 1234,
+  "rev": 7,
+  "fields": {
+    "System.Id": 1234,
+    "System.AreaPath": "Proyecto HU\\Pagos",
+    "System.TeamProject": "Proyecto HU",
+    "System.IterationPath": "Proyecto HU\\Sprint 26.4.3",
+    "System.WorkItemType": "User Story",
+    "System.State": "New",
+    "System.Reason": "New",
+    "System.AssignedTo": {
+      "displayName": "Ana Pérez",
+      "url": "https://spsprodcus1.vssps.visualstudio.com/A0000/_apis/Identities/6b2f9d3e-0000-4000-8000-000000000001",
+      "id": "6b2f9d3e-0000-4000-8000-000000000001",
+      "uniqueName": "ana.perez@ejemplo.com",
+      "imageUrl": "https://dev.azure.com/miorg/_apis/GraphProfile/MemberAvatars/aad.NmIy",
+      "descriptor": "aad.NmIyZjlkM2UtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAx"
+    },
+    "System.CreatedDate": "2026-11-20T14:03:11.12Z",
+    "System.Title": "Consultar pagos pendientes",
+    "System.Tags": "api; pagos ;",
+    "Microsoft.VSTS.Scheduling.StoryPoints": 3.0,
+    "Microsoft.VSTS.Common.Priority": 2,
+    "Microsoft.VSTS.Common.StackRank": 1999908111.0,
+    "System.Description": "<div>Como <b>cliente</b> quiero consultar mis pagos&nbsp;pendientes para saber cu&aacute;nto debo.</div><div><br></div><div>Endpoint nuevo: <code>GET /api/v2/pagos/pendientes</code></div><ul>\n  <li>Filtrar por fecha</li>\n  <li>Paginar<ul><li>m&aacute;ximo 50 por p&aacute;gina</li></ul></li>\n</ul><p>Ver <a href=\"https://wiki.ejemplo.com/pagos\">la wiki de pagos</a> y <a href=\"#\" data-vss-mention=\"version:2.0,6b2f9d3e\">@Ana P&eacute;rez</a>.</p><img src=\"https://dev.azure.com/miorg/_apis/wit/attachments/abc?fileName=diagrama.png\" alt=\"diagrama\"><!-- comentario oculto --><script>alert('no')</script>",
+    "Microsoft.VSTS.Common.AcceptanceCriteria": "<ol><li>Dado que el cliente tiene pagos pendientes, cuando consulta, entonces ve la lista ordenada por fecha.</li><li>Si no tiene pagos, recibe 200 con una lista vac&iacute;a &amp; un mensaje.</li><li>La tabla <span style=\"font-family:Consolas\">TB_PAGOS</span> solo se lee (sin cambios de esquema).</li></ol><table><tr><th>Campo</th><th>Tipo</th></tr><tr><td>monto</td><td>number</td></tr></table><div>Comparar &lt;fecha&gt; con &#8220;hoy&#8221; &#x2713;</div>"
+  },
+  "relations": [
+    {
+      "rel": "System.LinkTypes.Hierarchy-Forward",
+      "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/workItems/1236",
+      "attributes": { "isLocked": false, "name": "Child" }
+    },
+    {
+      "rel": "System.LinkTypes.Hierarchy-Reverse",
+      "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/workItems/1200",
+      "attributes": { "isLocked": false, "name": "Parent" }
+    },
+    {
+      "rel": "Microsoft.VSTS.Common.TestedBy-Forward",
+      "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/workItems/1300",
+      "attributes": { "isLocked": false, "name": "Tested By" }
+    },
+    {
+      "rel": "System.LinkTypes.Hierarchy-Forward",
+      "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/workItems/1235",
+      "attributes": { "isLocked": false, "name": "Child" }
+    },
+    {
+      "rel": "System.LinkTypes.Related",
+      "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/workItems/1250",
+      "attributes": { "isLocked": false, "name": "Related" }
+    },
+    {
+      "rel": "ArtifactLink",
+      "url": "vstfs:///Git/Ref/11111111-aaaa-4aaa-8aaa-111111111111%2F22222222-bbbb-4bbb-8bbb-222222222222%2FGBfeature%2F1234_ConsultarPagos",
+      "attributes": { "authorizedDate": "2026-11-21T10:00:00Z", "id": 9001, "name": "Branch" }
+    },
+    {
+      "rel": "ArtifactLink",
+      "url": "vstfs:///Git/PullRequestId/11111111-aaaa-4aaa-8aaa-111111111111%2F22222222-bbbb-4bbb-8bbb-222222222222%2F77",
+      "attributes": { "authorizedDate": "2026-11-21T11:00:00Z", "id": 9002, "name": "Pull Request" }
+    },
+    {
+      "rel": "Hyperlink",
+      "url": "https://ejemplo.com/documento",
+      "attributes": { "comment": "", "name": "Hyperlink" }
+    },
+    {
+      "rel": "AttachedFile",
+      "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/attachments/abc",
+      "attributes": { "name": "diagrama.png", "resourceSize": 1024 }
+    }
+  ],
+  "url": "https://dev.azure.com/miorg/11111111-aaaa-4aaa-8aaa-111111111111/_apis/wit/workItems/1234"
+}

@@ -1,0 +1,16 @@
+meta {
+  name: Health local
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:5080/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq Healthy
+}

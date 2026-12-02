@@ -1,0 +1,16 @@
+{
+  "$comentario": "Configuración de prueba para tests/ado.test.mjs: organización y proyecto en null (los tests usan HU_ADO_ORG y HU_ADO_PROJECT). Sin estados, actividades, testPlan ni publicacion: valen los valores por defecto.",
+  "ado": {
+    "organization": null,
+    "project": null,
+    "team": null,
+    "apiVersion": "7.1",
+    "fields": {
+      "storyPoints": "Microsoft.VSTS.Scheduling.StoryPoints",
+      "acceptanceCriteria": "Microsoft.VSTS.Common.AcceptanceCriteria",
+      "backlogPriority": "Microsoft.VSTS.Common.BacklogPriority"
+    },
+    "huTypes": ["User Story", "Product Backlog Item", "Bug"],
+    "estados": {}
+  }
+}

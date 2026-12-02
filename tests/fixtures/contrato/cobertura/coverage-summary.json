@@ -1,0 +1,4 @@
+{"total": {"lines":{"total":200,"covered":179,"skipped":0,"pct":89.5},"statements":{"total":210,"covered":185,"skipped":0,"pct":88.09},"functions":{"total":40,"covered":35,"skipped":0,"pct":87.5},"branches":{"total":60,"covered":44,"skipped":0,"pct":73.33},"branchesTrue":{"total":0,"covered":0,"skipped":0,"pct":"Unknown"}}
+,"src/poliza.ts": {"lines":{"total":120,"covered":115,"skipped":0,"pct":95.83},"functions":{"total":20,"covered":19,"skipped":0,"pct":95},"statements":{"total":125,"covered":118,"skipped":0,"pct":94.4},"branches":{"total":30,"covered":25,"skipped":0,"pct":83.33}}
+,"src/repositorio.ts": {"lines":{"total":80,"covered":64,"skipped":0,"pct":80},"functions":{"total":20,"covered":16,"skipped":0,"pct":80},"statements":{"total":85,"covered":67,"skipped":0,"pct":78.82},"branches":{"total":30,"covered":19,"skipped":0,"pct":63.33}}
+}

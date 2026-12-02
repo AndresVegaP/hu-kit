@@ -1,0 +1,26 @@
+{
+  "summary": {
+    "totalRequests": 1,
+    "passedRequests": 1,
+    "failedRequests": 0,
+    "totalAssertions": 1,
+    "passedAssertions": 1,
+    "failedAssertions": 0,
+    "totalTests": 0,
+    "passedTests": 0,
+    "failedTests": 0
+  },
+  "results": [
+    {
+      "test": { "filename": "Clientes/Crear cliente.bru" },
+      "request": { "method": "POST", "url": "https://api-clientes.qa.example.com/api/v1/clientes" },
+      "response": { "status": 201, "statusText": "Created", "data": { "id": "c-002" }, "responseTime": 55 },
+      "error": null,
+      "assertionResults": [
+        { "uid": "a1", "lhsExpr": "res.status", "rhsExpr": "eq 201", "rhsOperand": "201", "operator": "eq", "status": "pass" }
+      ],
+      "testResults": [],
+      "suitename": "Clientes/Crear cliente"
+    }
+  ]
+}

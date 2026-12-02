@@ -1,0 +1,136 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Pólizas", "description": "Mismo contrato que base.json, escrito de otra forma, más un endpoint v2 nuevo", "version": "1.1.0" },
+  "servers": [{ "url": "https://api.example.com" }],
+  "security": [{ "bearerAuth": [] }],
+  "components": {
+    "schemas": {
+      "NodoCategoria": { "properties": { "categoria": { "$ref": "#/components/schemas/Categoria" } }, "type": "object" },
+      "Categoria": {
+        "type": "object",
+        "description": "Categoría con su padre y sus hijas",
+        "properties": {
+          "hijas": { "items": { "$ref": "#/components/schemas/NodoCategoria" }, "maxItems": 50, "type": "array" },
+          "padre": { "$ref": "#/components/schemas/Categoria" },
+          "nombre": { "maxLength": 50, "type": "string", "example": "Vida" }
+        }
+      },
+      "PolizaV1": {
+        "required": ["numero", "id"],
+        "type": "object",
+        "properties": {
+          "numero": { "type": "string", "maxLength": 20, "description": "Número visible" },
+          "id": { "format": "uuid", "type": "string" },
+          "beneficiarios": { "items": { "$ref": "#/components/schemas/Persona" }, "type": "array", "maxItems": 10 },
+          "titular": { "type": "object", "properties": { "nombre": { "type": "string", "maxLength": 100 } } }
+        }
+      },
+      "Persona": { "properties": { "nombre": { "maxLength": 100, "type": "string" } }, "type": "object" },
+      "PaginaPolizas": {
+        "properties": { "items": { "maxItems": 100, "type": "array", "items": { "$ref": "#/components/schemas/PolizaV1" } } },
+        "type": "object"
+      },
+      "NuevaPoliza": {
+        "properties": { "numero": { "maxLength": 20, "type": "string" } },
+        "required": ["numero"],
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "Problema": {
+        "type": "object",
+        "properties": {
+          "description": { "maxLength": 500, "type": "string" },
+          "status": { "format": "int32", "type": "integer" },
+          "title": { "maxLength": 200, "type": "string" }
+        }
+      },
+      "PolizaV2": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["polizaId"],
+        "properties": { "polizaId": { "type": "string", "format": "uuid" }, "prima": { "type": "number", "format": "double" } }
+      }
+    },
+    "responses": {
+      "Problema": {
+        "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problema" } } },
+        "description": "Error con el formato de RFC 9457"
+      }
+    },
+    "parameters": {
+      "CorrelationId": { "in": "header", "name": "X-Correlation-Id", "schema": { "format": "uuid", "type": "string" }, "required": true }
+    },
+    "securitySchemes": {
+      "bearerAuth": { "bearerFormat": "JWT", "scheme": "bearer", "type": "http", "description": "Bearer del IdP corporativo" }
+    }
+  },
+  "paths": {
+    "/api/v1/categorias": {
+      "get": {
+        "operationId": "listarCategorias",
+        "summary": "Categorías",
+        "description": "Devuelve el árbol completo",
+        "security": [],
+        "responses": {
+          "200": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Categoria" } } }, "description": "El árbol" }
+        }
+      }
+    },
+    "/api/v1/polizas/{id}": {
+      "get": {
+        "deprecated": false,
+        "operationId": "obtenerPoliza",
+        "tags": ["Polizas"],
+        "summary": "Detalle de una póliza",
+        "parameters": [{ "in": "path", "name": "id", "required": true, "description": "Id de la póliza", "schema": { "format": "uuid", "type": "string" } }],
+        "responses": {
+          "500": { "$ref": "#/components/responses/Problema" },
+          "404": { "$ref": "#/components/responses/Problema" },
+          "200": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PolizaV1" } } }, "description": "La póliza" }
+        }
+      }
+    },
+    "/api/v1/polizas": {
+      "post": {
+        "tags": ["Polizas"],
+        "operationId": "crearPoliza",
+        "summary": "Alta de póliza",
+        "parameters": [{ "$ref": "#/components/parameters/CorrelationId" }],
+        "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/NuevaPoliza" } } }, "required": true },
+        "responses": {
+          "201": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PolizaV1" } } }, "description": "Creada" },
+          "400": { "$ref": "#/components/responses/Problema" },
+          "500": { "$ref": "#/components/responses/Problema" }
+        }
+      },
+      "get": {
+        "tags": ["Polizas"],
+        "operationId": "listarPolizas",
+        "parameters": [
+          { "in": "query", "name": "estado", "schema": { "enum": ["ANULADA", "VIGENTE"], "type": "string" } },
+          { "in": "header", "name": "X-Correlation-Id", "required": true, "schema": { "type": "string", "format": "uuid" } },
+          { "in": "query", "name": "page", "schema": { "minimum": 1, "format": "int32", "type": "integer" } }
+        ],
+        "responses": {
+          "500": { "$ref": "#/components/responses/Problema" },
+          "200": {
+            "description": "Página de pólizas",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PaginaPolizas" }, "example": { "items": [{ "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "numero": "P-1" }] } } }
+          }
+        }
+      }
+    },
+    "/api/v2/polizas/{polizaId}": {
+      "get": {
+        "summary": "Obtiene una póliza (v2)",
+        "operationId": "obtenerPolizaV2",
+        "parameters": [{ "name": "polizaId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "responses": {
+          "200": { "description": "ok", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PolizaV2" } } } },
+          "404": { "$ref": "#/components/responses/Problema" },
+          "500": { "$ref": "#/components/responses/Problema" }
+        }
+      }
+    }
+  }
+}

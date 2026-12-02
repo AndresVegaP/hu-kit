@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: Pólizas
+  description: Contrato en YAML (sin oasdiff, el comparador propio no lo lee)
+  version: 1.0.0
+paths:
+  /api/v1/polizas/{id}:
+    get:
+      operationId: obtenerPoliza
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: ok

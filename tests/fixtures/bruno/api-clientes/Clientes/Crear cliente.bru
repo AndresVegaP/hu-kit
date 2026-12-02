@@ -1,0 +1,66 @@
+meta {
+  name: Crear cliente
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/{{version}}/clientes
+  body: json
+  auth: inherit
+}
+
+headers {
+  x-transaction-id: {{$guid}}
+  Accept: application/json
+  ~x-debug: true
+}
+
+body:json {
+  {
+    "documento": "{{documento}}",
+    "nombre": "Ana Pérez",
+    "correo": "ana.perez@example.com"
+  }
+}
+
+vars:post-response {
+  clienteId: res.body.id
+}
+
+assert {
+  res.status: eq 201
+  res.body.id: isDefined
+  res.body.documento: eq {{documento}}
+  ~res.body.nombre: eq Otra
+}
+
+script:post-response {
+  bru.setVar("clienteId", res.getBody().id);
+}
+
+tests {
+  test("devuelve el id del cliente", function() {
+    expect(res.getBody().id).to.be.a("string");
+  });
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Crea un cliente nuevo con su documento.
+
+  Cuerpo de entrada:
+
+  ```json
+  {"documento": "87654321", "nombre": "Ana Pérez"}
+  ```
+
+  Respuesta esperada:
+
+  ```json
+  {"id": "c-001", "documento": "{{documento}}", "nombre": "Ana Pérez"}
+  ```
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Actualizar correo
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/api/{{version}}/clientes/c-001/correo
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJxYS11c3VhcmlvIn0.c2lnbmF0dXJhLWZhbHNh
+  x-transaction-id: 11111111-2222-3333-4444-555555555555
+  x-api-key: {{apiKey}}
+}
+
+body:json {
+  {
+    "correo": "ana.nueva@example.com",
+    "clave": "{{clientSecret}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.correo: eq ana.nueva@example.com
+}

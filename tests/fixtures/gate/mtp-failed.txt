@@ -1,0 +1,42 @@
+Running tests from C:\repo\ca-copy\tests\CleanArchitecture.UnitTests\bin\Release\net10.0\CleanArchitecture.UnitTests.dll (net10.0|x64)
+Running tests from C:\repo\ca-copy\tests\CleanArchitecture.IntegrationTests\bin\Release\net10.0\CleanArchitecture.IntegrationTests.dll (net10.0|x64)
+failed CleanArchitecture.UnitTests.GateProbeTests.Suma_falla (828ms)
+  from C:\repo\ca-copy\tests\CleanArchitecture.UnitTests\bin\Release\net10.0\CleanArchitecture.UnitTests.dll (net10.0|x64)
+  Assert.Equal() Failure: Values differ
+  Expected: 3
+  Actual:   2
+    at CleanArchitecture.UnitTests.GateProbeTests.Suma_falla() in C:\repo\ca-copy\tests\CleanArchitecture.UnitTests\GateProbeTests.cs:6
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+failed CleanArchitecture.UnitTests.GateProbeTests.Lanza_excepcion (0ms)
+  from C:\repo\ca-copy\tests\CleanArchitecture.UnitTests\bin\Release\net10.0\CleanArchitecture.UnitTests.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.InvalidOperationException : boom inesperado
+    at CleanArchitecture.UnitTests.GateProbeTests.Lanza_excepcion() in C:\repo\ca-copy\tests\CleanArchitecture.UnitTests\GateProbeTests.cs:9
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+failed CleanArchitecture.UnitTests.GateProbeTests.Teoria_falla(x: 1) (0ms)
+  from C:\repo\ca-copy\tests\CleanArchitecture.UnitTests\bin\Release\net10.0\CleanArchitecture.UnitTests.dll (net10.0|x64)
+  x=1 no es mayor que 5
+    at CleanArchitecture.UnitTests.GateProbeTests.Teoria_falla(Int32 x) in C:\repo\ca-copy\tests\CleanArchitecture.UnitTests\GateProbeTests.cs:14
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+failed CleanArchitecture.UnitTests.GateProbeTests.Teoria_falla(x: 2) (0ms)
+  from C:\repo\ca-copy\tests\CleanArchitecture.UnitTests\bin\Release\net10.0\CleanArchitecture.UnitTests.dll (net10.0|x64)
+  x=2 no es mayor que 5
+    at CleanArchitecture.UnitTests.GateProbeTests.Teoria_falla(Int32 x) in C:\repo\ca-copy\tests\CleanArchitecture.UnitTests\GateProbeTests.cs:14
+    at InvokeStub_GateProbeTests.Teoria_falla(Object, Span`1)
+    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+C:\repo\ca-copy\tests\CleanArchitecture.UnitTests\bin\Release\net10.0\CleanArchitecture.UnitTests.dll (net10.0|x64) failed with 4 error(s) (1s 759ms)
+Exit code: 2
+Exit code: 2
+
+Test run summary: Failed!
+  C:\repo\ca-copy\tests\CleanArchitecture.IntegrationTests\bin\Release\net10.0\CleanArchitecture.IntegrationTests.dll (net10.0|x64) failed with 78 error(s) (6s 487ms)
+  C:\repo\ca-copy\tests\CleanArchitecture.UnitTests\bin\Release\net10.0\CleanArchitecture.UnitTests.dll (net10.0|x64) failed with 4 error(s) (1s 759ms)
+
+  total: 210
+  failed: 82
+  succeeded: 128
+  skipped: 0
+  duration: 9s 570ms
+Test run completed with non-success exit code: 1 (see: https://aka.ms/testingplatform/exitcodes)

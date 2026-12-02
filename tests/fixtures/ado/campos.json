@@ -1,0 +1,8 @@
+{
+  "$comentario": "Campos que existen en el proyecto de prueba (proceso Agile: sin BacklogPriority).",
+  "Microsoft.VSTS.Scheduling.StoryPoints": { "name": "Story Points", "referenceName": "Microsoft.VSTS.Scheduling.StoryPoints", "type": "double" },
+  "Microsoft.VSTS.Common.AcceptanceCriteria": { "name": "Acceptance Criteria", "referenceName": "Microsoft.VSTS.Common.AcceptanceCriteria", "type": "html" },
+  "Microsoft.VSTS.Common.StackRank": { "name": "Stack Rank", "referenceName": "Microsoft.VSTS.Common.StackRank", "type": "double" },
+  "Microsoft.VSTS.Common.Activity": { "name": "Activity", "referenceName": "Microsoft.VSTS.Common.Activity", "type": "string" },
+  "Custom.Actividad": { "name": "Actividad", "referenceName": "Custom.Actividad", "type": "string" }
+}

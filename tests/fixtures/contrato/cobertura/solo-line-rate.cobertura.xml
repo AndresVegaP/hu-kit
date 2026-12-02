@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cobertura sin lines-covered ni lines-valid: el porcentaje sale de line-rate. -->
+<coverage line-rate='0.9234' branch-rate='0.81' version='1.9' timestamp='1764150000'>
+  <packages>
+    <package name="CleanArchitecture.Application" line-rate="0.9234" branch-rate="0.81" complexity="10">
+      <classes />
+    </package>
+  </packages>
+</coverage>

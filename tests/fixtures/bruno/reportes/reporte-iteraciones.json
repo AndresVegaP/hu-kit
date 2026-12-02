@@ -1,0 +1,123 @@
+[
+  {
+    "iterationIndex": 0,
+    "summary": {
+      "totalRequests": 4,
+      "passedRequests": 1,
+      "failedRequests": 1,
+      "errorRequests": 1,
+      "skippedRequests": 1,
+      "totalAssertions": 5,
+      "passedAssertions": 4,
+      "failedAssertions": 1,
+      "totalTests": 1,
+      "passedTests": 1,
+      "failedTests": 0,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    },
+    "results": [
+      {
+        "test": { "filename": "Clientes/Crear cliente.bru" },
+        "request": {
+          "method": "POST",
+          "url": "https://api-clientes.qa.example.com/api/v1/clientes",
+          "headers": { "content-type": "application/json", "x-transaction-id": "3f1c8a52-1b7e-4a3e-9a51-0c1d2e3f4a5b" },
+          "data": { "documento": "87654321", "nombre": "Ana Pérez", "correo": "ana.perez@example.com" }
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": { "content-type": "application/json; charset=utf-8" },
+          "data": { "id": "c-001", "documento": "87654321", "nombre": "Ana Pérez" },
+          "responseTime": 87
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          { "uid": "a1", "lhsExpr": "res.status", "rhsExpr": "eq 201", "rhsOperand": "201", "operator": "eq", "status": "pass" },
+          { "uid": "a2", "lhsExpr": "res.body.id", "rhsExpr": "isDefined", "rhsOperand": "", "operator": "isDefined", "status": "pass" },
+          { "uid": "a3", "lhsExpr": "res.body.documento", "rhsExpr": "eq 87654321", "rhsOperand": "87654321", "operator": "eq", "status": "pass" }
+        ],
+        "testResults": [
+          { "uid": "t1", "description": "devuelve el id del cliente", "status": "pass" }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "runtime": 0.123,
+        "suitename": "Clientes/Crear cliente",
+        "iterationIndex": 0
+      },
+      {
+        "test": { "filename": "Clientes/Obtener cliente.bru" },
+        "request": {
+          "method": "GET",
+          "url": "https://qa-usuario:clave-de-qa@api-clientes.qa.example.com/api/v1/clientes/c-999?incluir=contactos",
+          "headers": { "authorization": "Bearer [REDACTED]" }
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": { "content-type": "application/problem+json" },
+          "data": { "title": "Not Found", "status": 404 },
+          "responseTime": 41
+        },
+        "error": null,
+        "status": "fail",
+        "assertionResults": [
+          { "uid": "a4", "lhsExpr": "res.status", "rhsExpr": "eq 200", "rhsOperand": "200", "operator": "eq", "status": "fail", "error": "expected 404 to equal 200" },
+          { "uid": "a5", "lhsExpr": "res.responseTime", "rhsExpr": "lt 2000", "rhsOperand": "2000", "operator": "lt", "status": "pass" }
+        ],
+        "testResults": [],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "runtime": 0.051,
+        "suitename": "Clientes/Obtener cliente",
+        "iterationIndex": 0
+      },
+      {
+        "test": { "filename": "Clientes/Eliminar cliente.bru" },
+        "request": {
+          "method": "DELETE",
+          "url": "https://api-clientes.qa.example.com/api/v1/clientes/c-001",
+          "headers": {}
+        },
+        "response": {
+          "status": null,
+          "statusText": null,
+          "headers": null,
+          "data": null,
+          "responseTime": 0
+        },
+        "error": "connect ECONNREFUSED 10.0.0.15:443",
+        "status": "error",
+        "assertionResults": [],
+        "testResults": [],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "runtime": 0.004,
+        "suitename": "Clientes/Eliminar cliente",
+        "iterationIndex": 0
+      },
+      {
+        "test": { "filename": "Salud/Health local.bru" },
+        "request": { "method": "GET", "url": "http://localhost:5080/health" },
+        "response": { "status": "skipped", "statusText": "request skipped via bru.runner.skipRequest()", "data": null, "responseTime": 0 },
+        "error": null,
+        "status": "skipped",
+        "skipped": true,
+        "assertionResults": [],
+        "testResults": [],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "runtime": 0,
+        "suitename": "Salud/Health local",
+        "iterationIndex": 0
+      }
+    ]
+  }
+]

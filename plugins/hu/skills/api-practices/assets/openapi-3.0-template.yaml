@@ -1,0 +1,194 @@
+openapi: 3.0.3
+info:
+  title: Policies API
+  description: >-
+    Plantilla de referencia que cumple el baseline de API Practices (OpenAPI 3.0).
+    Copiar y adaptar al recurso de la HU; no copiar el dominio de ejemplo.
+  version: 2.0.0
+  contact:
+    name: Equipo dueño de la API
+    email: api-owners@example.com
+servers:
+  - url: https://api.example.com
+security:
+  - bearerAuth: []
+tags:
+  - name: Policies
+    description: Pólizas
+paths:
+  /v2/policies:
+    get:
+      tags: [Policies]
+      summary: Lista pólizas paginadas
+      description: Devuelve una página de pólizas del cliente autenticado.
+      operationId: listPolicies
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Offset'
+      responses:
+        '200':
+          description: Página de pólizas
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PolicyPage' }
+              example:
+                items: [{ policyId: 3fa85f64-5717-4562-b3fc-2c963f66afa6, holderName: Ana Pérez, status: ACTIVE, startDate: '2026-01-01' }]
+                page: { limit: 20, offset: 0, total: 1 }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '500': { $ref: '#/components/responses/InternalError' }
+    post:
+      tags: [Policies]
+      summary: Crea una póliza
+      description: Crea una póliza nueva. Es idempotente si se reenvía el mismo Idempotency-Key.
+      operationId: createPolicy
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreatePolicyRequest' }
+      responses:
+        '201':
+          description: Póliza creada
+          headers:
+            Location:
+              description: URL de la póliza creada
+              schema: { type: string, maxLength: 2048 }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Policy' }
+              example: { policyId: 3fa85f64-5717-4562-b3fc-2c963f66afa6, holderName: Ana Pérez, status: ACTIVE, startDate: '2026-01-01' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '500': { $ref: '#/components/responses/InternalError' }
+  /v2/policies/{policyId}:
+    get:
+      tags: [Policies]
+      summary: Obtiene una póliza
+      description: Devuelve el detalle de una póliza.
+      operationId: getPolicy
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - name: policyId
+          in: path
+          required: true
+          description: Identificador de la póliza
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Póliza
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Policy' }
+              example: { policyId: 3fa85f64-5717-4562-b3fc-2c963f66afa6, holderName: Ana Pérez, status: ACTIVE, startDate: '2026-01-01' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: false
+      description: Id de correlación para trazar la petición entre servicios
+      schema: { type: string, format: uuid }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: Clave para reintentos seguros del POST
+      schema: { type: string, maxLength: 64 }
+    Limit:
+      name: limit
+      in: query
+      required: false
+      description: Tamaño de página
+      schema: { type: integer, format: int32, minimum: 1, maximum: 100, default: 20 }
+    Offset:
+      name: offset
+      in: query
+      required: false
+      description: Desplazamiento
+      schema: { type: integer, format: int32, minimum: 0, default: 0 }
+  responses:
+    BadRequest:
+      description: Petición inválida
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Unauthorized:
+      description: No autenticado
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Forbidden:
+      description: Sin permisos
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NotFound:
+      description: No existe
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    InternalError:
+      description: Error inesperado
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    Problem:
+      type: object
+      description: Detalle de error según RFC 9457
+      properties:
+        type: { type: string, maxLength: 2048, description: URI que identifica el tipo de problema }
+        title: { type: string, maxLength: 200 }
+        status: { type: integer, format: int32, minimum: 100, maximum: 599 }
+        detail: { type: string, maxLength: 2000 }
+        instance: { type: string, maxLength: 2048 }
+        correlationId: { type: string, format: uuid }
+      required: [type, title, status]
+    Policy:
+      type: object
+      properties:
+        policyId: { type: string, format: uuid }
+        holderName: { type: string, maxLength: 200 }
+        status: { type: string, enum: [ACTIVE, CANCELLED, EXPIRED] }
+        startDate: { type: string, format: date }
+      required: [policyId, holderName, status, startDate]
+    CreatePolicyRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        holderName: { type: string, maxLength: 200 }
+        startDate: { type: string, format: date }
+      required: [holderName, startDate]
+    PolicyPage:
+      type: object
+      properties:
+        items:
+          type: array
+          maxItems: 100
+          items: { $ref: '#/components/schemas/Policy' }
+        page: { $ref: '#/components/schemas/PageInfo' }
+      required: [items, page]
+    PageInfo:
+      type: object
+      properties:
+        limit: { type: integer, format: int32 }
+        offset: { type: integer, format: int32 }
+        total: { type: integer, format: int64 }
+      required: [limit, offset, total]

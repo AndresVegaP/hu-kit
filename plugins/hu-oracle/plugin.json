@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hu-oracle",
+  "version": "1.0.0",
+  "description": "Servidor MCP de SQLcl (Oracle) para el kit HU, para la CLI y la Copilot app. Usa las conexiones guardadas del dev; el agente nunca ve contraseñas. La guardia de SQL de solo lectura del plugin hu bloquea todo lo que no sea consulta.",
+  "keywords": ["oracle", "sqlcl", "mcp"]
+}

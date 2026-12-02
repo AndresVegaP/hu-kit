@@ -1,0 +1,118 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Pólizas", "description": "Contrato en la rama base (develop)", "version": "1.0.0" },
+  "servers": [{ "url": "https://api.example.com" }],
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/api/v1/polizas": {
+      "parameters": [{ "$ref": "#/components/parameters/CorrelationId" }],
+      "get": {
+        "summary": "Lista pólizas",
+        "operationId": "listarPolizas",
+        "tags": ["Polizas"],
+        "parameters": [
+          { "name": "page", "in": "query", "required": false, "schema": { "type": "integer", "format": "int32", "minimum": 1 } },
+          { "name": "estado", "in": "query", "description": "Estado de la póliza", "schema": { "type": "string", "enum": ["VIGENTE", "ANULADA"] } }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PaginaPolizas" }, "example": { "items": [] } } }
+          },
+          "500": { "$ref": "#/components/responses/Problema" }
+        }
+      },
+      "post": {
+        "summary": "Crea una póliza",
+        "operationId": "crearPoliza",
+        "tags": ["Polizas"],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/NuevaPoliza" } } }
+        },
+        "responses": {
+          "201": { "description": "creada", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Poliza" } } } },
+          "400": { "$ref": "#/components/responses/Problema" },
+          "500": { "$ref": "#/components/responses/Problema" }
+        }
+      }
+    },
+    "/api/v1/polizas/{id}": {
+      "get": {
+        "summary": "Obtiene una póliza",
+        "operationId": "obtenerPoliza",
+        "tags": ["Polizas"],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "responses": {
+          "200": { "description": "ok", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Poliza" } } } },
+          "404": { "$ref": "#/components/responses/Problema" },
+          "500": { "$ref": "#/components/responses/Problema" }
+        }
+      }
+    },
+    "/api/v1/categorias": {
+      "get": {
+        "summary": "Árbol de categorías (schemas recursivos)",
+        "operationId": "listarCategorias",
+        "security": [],
+        "responses": {
+          "200": { "description": "ok", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Categoria" } } } }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT", "description": "Token del proveedor de identidad" }
+    },
+    "parameters": {
+      "CorrelationId": { "name": "X-Correlation-Id", "in": "header", "required": true, "schema": { "type": "string", "format": "uuid" } }
+    },
+    "responses": {
+      "Problema": {
+        "description": "Error (RFC 9457)",
+        "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problema" } } }
+      }
+    },
+    "schemas": {
+      "Problema": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string", "maxLength": 200 },
+          "status": { "type": "integer", "format": "int32" },
+          "description": { "type": "string", "maxLength": 500 }
+        }
+      },
+      "Poliza": {
+        "type": "object",
+        "required": ["id", "numero"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "numero": { "type": "string", "maxLength": 20 },
+          "titular": { "$ref": "#/components/schemas/Persona" },
+          "beneficiarios": { "type": "array", "maxItems": 10, "items": { "$ref": "#/components/schemas/Persona" } }
+        }
+      },
+      "Persona": { "type": "object", "title": "Persona", "properties": { "nombre": { "type": "string", "maxLength": 100 } } },
+      "NuevaPoliza": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["numero"],
+        "properties": { "numero": { "type": "string", "maxLength": 20 } }
+      },
+      "PaginaPolizas": {
+        "type": "object",
+        "properties": { "items": { "type": "array", "maxItems": 100, "items": { "$ref": "#/components/schemas/Poliza" } } }
+      },
+      "Categoria": {
+        "type": "object",
+        "properties": {
+          "nombre": { "type": "string", "maxLength": 50 },
+          "padre": { "$ref": "#/components/schemas/Categoria" },
+          "hijas": { "type": "array", "maxItems": 50, "items": { "$ref": "#/components/schemas/Nodo" } }
+        }
+      },
+      "Nodo": { "type": "object", "properties": { "categoria": { "$ref": "#/components/schemas/Categoria" } } }
+    }
+  }
+}

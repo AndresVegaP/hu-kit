@@ -1,0 +1,11 @@
+{
+  "$comentario": "Work items que devuelve el workitemsbatch simulado, por id. El servidor devuelve solo los campos pedidos y responde 400 si se pide uno que no está en campos.json ni es System.*.",
+  "1200": { "id": 1200, "rev": 3, "fields": { "System.Id": 1200, "System.WorkItemType": "Feature", "System.Title": "Pagos en línea", "System.State": "Active" } },
+  "1234": { "id": 1234, "rev": 7, "fields": { "System.Id": 1234, "System.WorkItemType": "User Story", "System.Title": "Consultar pagos pendientes", "System.State": "New", "Microsoft.VSTS.Scheduling.StoryPoints": 3.0, "System.AssignedTo": { "displayName": "Ana Pérez", "uniqueName": "ana.perez@ejemplo.com", "id": "6b2f9d3e-0000-4000-8000-000000000001" } } },
+  "1235": { "id": 1235, "rev": 2, "fields": { "System.Id": 1235, "System.WorkItemType": "Task", "System.Title": "Análisis de la HU 1234", "System.State": "To Do", "Microsoft.VSTS.Common.Activity": "Requirements", "Custom.Actividad": "Análisis" } },
+  "1236": { "id": 1236, "rev": 1, "fields": { "System.Id": 1236, "System.WorkItemType": "Task", "System.Title": "Desarrollo de la HU 1234", "System.State": "To Do", "Microsoft.VSTS.Common.Activity": "Development" } },
+  "1240": { "id": 1240, "rev": 4, "fields": { "System.Id": 1240, "System.WorkItemType": "User Story", "System.Title": "Listar medios de pago", "System.State": "Active", "Microsoft.VSTS.Scheduling.StoryPoints": 2, "System.AssignedTo": { "displayName": "Luis Gómez", "uniqueName": "luis.gomez@ejemplo.com", "id": "6b2f9d3e-0000-4000-8000-000000000002" } } },
+  "1250": { "id": 1250, "rev": 5, "fields": { "System.Id": 1250, "System.WorkItemType": "User Story", "System.Title": "Pagar en cuotas", "System.State": "Active" } },
+  "1260": { "id": 1260, "rev": 1, "fields": { "System.Id": 1260, "System.WorkItemType": "Bug", "System.Title": "Error al paginar pagos", "System.State": "New" } },
+  "1300": { "id": 1300, "rev": 2, "fields": { "System.Id": 1300, "System.WorkItemType": "Test Case", "System.Title": "Consulta con pagos pendientes", "System.State": "Design" } }
+}

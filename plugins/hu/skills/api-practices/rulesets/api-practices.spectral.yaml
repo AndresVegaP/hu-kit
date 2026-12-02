@@ -1,0 +1,273 @@
+# API Practices — ruleset determinista (Spectral 6).
+#
+# ESTADO: BASELINE sobre OpenAPI 3.0 + buenas prácticas públicas (Zalando, Microsoft, OWASP API Top 10,
+# RFC 9457). Es un PLACEHOLDER hasta integrar el estándar corporativo de API Practices.
+# Para actualizarlo: references/update-with-corporate-standard.md. No cambiar los ids API-### existentes: el
+# baseline de v1 y la trazabilidad dependen de ellos.
+#
+# Severidades: error = bloquea; warn = bloquea en zonas clean (v2) y "no empeorar" en legacy (v1);
+# info = solo se informa.
+
+extends: [[spectral:oas, recommended]]
+functionsDir: ./functions
+functions: [effective-security, error-responses, component-usage]
+
+rules:
+  # ── Infraestructura del lint (no es una regla de negocio: no tocar ni quitar) ──────────────
+  API-000-mapa-de-uso:
+    description: Interno. Mapa component → rutas que lo usan; lint-openapi.mjs lo usa para asignar zonas. No es una violación.
+    message: "{{error}}"
+    severity: hint
+    resolved: false
+    given: $
+    then: { function: component-usage }
+
+  # ── Ajustes a reglas heredadas de spectral:oas ──────────────────────────────────────────────
+  operation-tags: error
+  operation-operationId: error
+  operation-operationId-unique: error
+  operation-description: warn
+  info-contact: error
+  oas3-api-servers: error
+
+  # ── Documento ───────────────────────────────────────────────────────────────────────────────
+  API-001-openapi-3-0:
+    description: El contrato se publica en OpenAPI 3.0.x (estándar corporativo).
+    message: "openapi debe ser 3.0.x: {{error}}"
+    severity: error
+    given: $
+    then: { field: openapi, function: pattern, functionOptions: { match: "^3\\.0\\.\\d+$" } }
+
+  API-002-info-completa:
+    description: info debe tener title, description y version semántica (x.y.z).
+    message: "info incompleto: {{error}}"
+    severity: error
+    given: $.info
+    then:
+      - { field: title, function: truthy }
+      - { field: description, function: truthy }
+      - { field: version, function: pattern, functionOptions: { match: "^\\d+\\.\\d+\\.\\d+$" } }
+
+  API-003-servers-https:
+    description: Todos los servers usan HTTPS (OWASP API8).
+    message: "El server {{value}} no usa https://"
+    severity: error
+    given: $.servers[*].url
+    then: { function: pattern, functionOptions: { match: "^https://" } }
+
+  # ── Rutas ───────────────────────────────────────────────────────────────────────────────────
+  API-010-version-en-ruta:
+    description: Cada ruta empieza con la versión mayor (/v1, /v2 o /api/vN). Solo versión mayor.
+    message: "La ruta {{property}} no empieza con /vN o /api/vN"
+    severity: error
+    given: $.paths
+    then: { field: "@key", function: pattern, functionOptions: { match: "^(/api)?/v[0-9]+(/|$)" } }
+
+  API-011-rutas-kebab-case:
+    description: Segmentos en minúsculas kebab-case; parámetros de ruta en camelCase ({policyId}).
+    message: "La ruta {{property}} no es kebab-case o sus parámetros no son camelCase"
+    severity: error
+    given: $.paths
+    then:
+      field: "@key"
+      function: pattern
+      functionOptions: { match: "^(/(v[0-9]+|[a-z0-9]+(-[a-z0-9]+)*|\\{[a-z][a-zA-Z0-9]*\\}))+$" }
+
+  API-012-sin-verbos-en-ruta:
+    description: Las rutas nombran recursos, no acciones (el verbo es el método HTTP).
+    message: "La ruta {{property}} contiene un verbo; modelarlo como recurso o sub-recurso"
+    severity: warn
+    given: $.paths
+    then:
+      field: "@key"
+      function: pattern
+      functionOptions: { notMatch: "/(get|create|update|delete|remove|add|list|fetch|save|find|do|execute)(-[a-z0-9]+)*(/|$)" }
+
+  API-013-parametros-camelcase:
+    description: Parámetros de ruta y query en camelCase.
+    message: "El parámetro {{value}} debe ser camelCase"
+    severity: error
+    given: "$..parameters[?(@ && (@.in == 'path' || @.in == 'query'))].name"
+    then: { function: casing, functionOptions: { type: camel } }
+
+  # ── Operaciones ─────────────────────────────────────────────────────────────────────────────
+  API-020-operationid-camelcase:
+    description: operationId en camelCase (se usa para generar clientes).
+    message: "operationId {{value}} debe ser camelCase"
+    severity: error
+    given: "$.paths[*][get,put,post,delete,patch,options,head,trace].operationId"
+    then: { function: casing, functionOptions: { type: camel } }
+
+  API-021-summary-obligatorio:
+    description: Cada operación tiene summary.
+    severity: error
+    given: "$.paths[*][get,put,post,delete,patch,options,head,trace]"
+    then: { field: summary, function: truthy }
+
+  API-022-seguridad-efectiva:
+    description: Toda operación está protegida (security propio o global). Excepción explícita con x-public true.
+    message: "{{error}}"
+    severity: error
+    given: $
+    then: { function: effective-security }
+
+  API-023-respuestas-de-error:
+    description: Respuestas de error mínimas según la operación (400/401/403/404/500).
+    message: "{{error}}"
+    severity: error
+    given: "$.paths[*][get,put,post,delete,patch]"
+    then: { function: error-responses }
+
+  API-024-correlation-id:
+    description: Cada operación acepta el header X-Correlation-Id para trazabilidad.
+    message: "Falta el header X-Correlation-Id en la operación"
+    severity: warn
+    given: "$.paths[*][get,put,post,delete,patch]"
+    then:
+      field: parameters
+      function: schema
+      functionOptions:
+        schema:
+          type: array
+          contains:
+            type: object
+            required: [name, in]
+            properties: { name: { const: X-Correlation-Id }, in: { const: header } }
+
+  API-025-idempotency-key:
+    description: Los POST que crean recursos aceptan Idempotency-Key.
+    message: "POST sin header Idempotency-Key"
+    severity: info
+    given: "$.paths[*].post"
+    then:
+      field: parameters
+      function: schema
+      functionOptions:
+        schema:
+          type: array
+          contains:
+            type: object
+            required: [name, in]
+            properties: { name: { const: Idempotency-Key }, in: { const: header } }
+
+  # ── Respuestas ──────────────────────────────────────────────────────────────────────────────
+  API-030-errores-problem-json:
+    description: Los errores 4xx/5xx usan application/problem+json (RFC 9457).
+    message: "La respuesta de error debe tener content application/problem+json: {{error}}"
+    severity: error
+    given: "$.paths[*][get,put,post,delete,patch].responses[?(@property.match(/^[45]/))]"
+    then:
+      field: content
+      function: schema
+      functionOptions: { schema: { type: object, required: ["application/problem+json"] } }
+
+  API-031-exito-con-contenido:
+    description: Las respuestas 2xx (salvo 204) declaran content con schema.
+    message: "La respuesta {{property}} no declara content"
+    severity: error
+    given: "$.paths[*][get,put,post,delete,patch].responses[?(@property.match(/^2/) && @property != '204')]"
+    then: { field: content, function: truthy }
+
+  API-032-respuesta-objeto:
+    description: El cuerpo de respuesta es un objeto JSON (nunca un array en la raíz) para poder evolucionar y paginar.
+    message: "El schema de respuesta no puede ser un array en la raíz; usar {items, page}"
+    severity: error
+    given: "$.paths[*][get,put,post,delete,patch].responses[*].content[*].schema"
+    then: { field: type, function: pattern, functionOptions: { notMatch: "^array$" } }
+
+  API-033-media-types-json:
+    description: Solo application/json y application/problem+json.
+    message: "Media type {{property}} no permitido"
+    severity: warn
+    given: "$.paths[*][get,put,post,delete,patch]..content"
+    then:
+      field: "@key"
+      function: pattern
+      functionOptions: { match: "^application/(problem\\+)?json$" }
+
+  API-034-ejemplos:
+    description: Las respuestas 2xx incluyen example o examples.
+    message: "Falta example/examples en la respuesta"
+    severity: warn
+    given: "$.paths[*][get,put,post,delete,patch].responses[?(@property.match(/^2/))].content[*]"
+    then:
+      function: schema
+      functionOptions: { schema: { anyOf: [{ required: [example] }, { required: [examples] }] } }
+
+  # ── Schemas ─────────────────────────────────────────────────────────────────────────────────
+  API-040-propiedades-camelcase:
+    description: Nombres de propiedades en camelCase.
+    message: "La propiedad {{property}} debe ser camelCase"
+    severity: error
+    given: "$..properties"
+    then: { field: "@key", function: casing, functionOptions: { type: camel } }
+
+  API-041-strings-acotados:
+    description: Todo string tiene maxLength, enum o un format acotado (OWASP API4, consumo de recursos).
+    message: "String sin maxLength/enum/format acotado"
+    severity: error
+    given: "$..[?(@ && @.type == 'string')]"
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          anyOf:
+            - { required: [maxLength] }
+            - { required: [enum] }
+            - { required: [format], properties: { format: { enum: [date, date-time, uuid] } } }
+
+  API-042-arrays-acotados:
+    description: Todo array tiene maxItems (OWASP API4).
+    message: "Array sin maxItems"
+    severity: error
+    given: "$..[?(@ && @.type == 'array')]"
+    then: { field: maxItems, function: defined }
+
+  API-043-enteros-con-formato:
+    description: Los enteros declaran format int32 o int64.
+    message: "Entero sin format int32/int64"
+    severity: warn
+    given: "$..[?(@ && @.type == 'integer')]"
+    then:
+      function: schema
+      functionOptions: { schema: { required: [format], properties: { format: { enum: [int32, int64] } } } }
+
+  API-044-enums-upper-snake:
+    description: Valores de enum en UPPER_SNAKE_CASE.
+    message: "El valor de enum {{value}} debe ser UPPER_SNAKE_CASE"
+    severity: warn
+    given: "$..[?(@ && @.type == 'string' && @.enum)].enum[*]"
+    then: { function: casing, functionOptions: { type: macro } }
+
+  API-045-request-sin-propiedades-extra:
+    description: Los request bodies de tipo objeto cierran additionalProperties (OWASP API3, mass assignment).
+    message: "El request body debe declarar additionalProperties false"
+    severity: warn
+    given: "$.paths[*][post,put,patch].requestBody.content[*].schema"
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          if: { required: [type], properties: { type: { const: object } } }
+          then: { required: [additionalProperties], properties: { additionalProperties: { const: false } } }
+
+  # ── Seguridad ───────────────────────────────────────────────────────────────────────────────
+  API-050-sin-api-key-en-query:
+    description: Las credenciales nunca viajan en query string (OWASP API2).
+    message: "securityScheme apiKey en query no permitido"
+    severity: error
+    given: "$.components.securitySchemes[?(@.type == 'apiKey')]"
+    then: { field: in, function: pattern, functionOptions: { notMatch: "^query$" } }
+
+  API-051-esquemas-de-seguridad:
+    description: Solo OAuth2, OpenID Connect o HTTP bearer.
+    message: "securityScheme no permitido: {{error}}"
+    severity: error
+    given: "$.components.securitySchemes[*]"
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          anyOf:
+            - { properties: { type: { enum: [oauth2, openIdConnect] } }, required: [type] }
+            - { properties: { type: { const: http }, scheme: { const: bearer } }, required: [type, scheme] }

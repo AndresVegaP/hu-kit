@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hu",
+  "version": "1.0.0",
+  "description": "Kit de agentes para llevar historias de usuario de Azure DevOps de punta a punta con GitHub Copilot: /hu:preanalisis, activar, analisis, plan, dev, entregar, pr, qa y cerrar, más /hu:estado, /hu:entorno, /hu:repo-preparar y /hu:gate. Scripts deterministas y hooks que protegen .env y secretos, la base de datos (SQL de solo lectura), ADO y GitHub (solo por el kit), los tests aprobados y el push.",
+  "keywords": [
+    "azure-devops",
+    "historias-de-usuario",
+    "github-copilot",
+    "gate",
+    "dotnet",
+    "node"
+  ]
+}

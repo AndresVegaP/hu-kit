@@ -1,0 +1,26 @@
+{
+  "$comentario": "Estados de cada tipo de work item del proyecto de prueba (workitemtypes/{tipo}/states). El Bug no tiene Accepted: 'ado.mjs check' tiene que avisarlo.",
+  "User Story": [
+    { "name": "New", "color": "b2b2b2", "category": "Proposed" },
+    { "name": "Active", "color": "007acc", "category": "InProgress" },
+    { "name": "Accepted", "color": "339933", "category": "Completed" },
+    { "name": "Removed", "color": "ffffff", "category": "Removed" }
+  ],
+  "Bug": [
+    { "name": "New", "color": "b2b2b2", "category": "Proposed" },
+    { "name": "Active", "color": "007acc", "category": "InProgress" },
+    { "name": "Resolved", "color": "ff9d00", "category": "Resolved" },
+    { "name": "Closed", "color": "339933", "category": "Completed" }
+  ],
+  "Task": [
+    { "name": "To Do", "color": "b2b2b2", "category": "Proposed" },
+    { "name": "Active", "color": "007acc", "category": "InProgress" },
+    { "name": "Accepted", "color": "339933", "category": "Completed" },
+    { "name": "Removed", "color": "ffffff", "category": "Removed" }
+  ],
+  "Test Case": [
+    { "name": "Design", "color": "b2b2b2", "category": "Proposed" },
+    { "name": "Ready", "color": "007acc", "category": "InProgress" },
+    { "name": "Closed", "color": "339933", "category": "Completed" }
+  ]
+}

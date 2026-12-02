@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Las funciones de Spectral de esta carpeta son ES modules (export default)."
+}

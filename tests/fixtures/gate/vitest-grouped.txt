@@ -1,0 +1,87 @@
+
+ RUN  v5.0.2 C:/repo/vt
+
+ ❯ src/g.test.ts (5 tests | 5 failed) 9ms
+   ❯ Repo (2)
+     × guarda 3ms
+     × lee 0ms
+   ❯ Poliza (3)
+     × caso 1 3ms
+     × caso 2 1ms
+     × distinto 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/g.test.ts > Repo > guarda
+ FAIL  src/g.test.ts > Repo > lee
+Error: sin conexión
+ ❯ src/g.test.ts:3:28
+      1| import { describe, it, expect, beforeEach } from 'vitest';
+      2| describe('Repo', () => {
+      3|   beforeEach(() => { throw new Error('sin conexión'); });
+       |                            ^
+      4|   it('guarda', () => {});
+      5|   it('lee', () => {});
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/g.test.ts > Poliza > caso 1
+AssertionError: expected 1 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ src/g.test.ts:8:49
+      6| });
+      7| describe('Poliza', () => {
+      8|   it.each([1, 2])('caso %i', (n) => { expect(n).toBe(3); });
+       |                                                 ^
+      9|   it('distinto', () => { expect('a').toBe('b'); });
+     10| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/g.test.ts > Poliza > caso 2
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ src/g.test.ts:8:49
+      6| });
+      7| describe('Poliza', () => {
+      8|   it.each([1, 2])('caso %i', (n) => { expect(n).toBe(3); });
+       |                                                 ^
+      9|   it('distinto', () => { expect('a').toBe('b'); });
+     10| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/g.test.ts > Poliza > distinto
+AssertionError: expected 'a' to be 'b' // Object.is equality
+
+Expected: "b"
+Received: "a"
+
+ ❯ src/g.test.ts:9:38
+      7| describe('Poliza', () => {
+      8|   it.each([1, 2])('caso %i', (n) => { expect(n).toBe(3); });
+      9|   it('distinto', () => { expect('a').toBe('b'); });
+       |                                      ^
+     10| });
+     11|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  17:28:49
+   Duration  226ms (transform 51%, import 26%, tests 15%, worker 8%)
+

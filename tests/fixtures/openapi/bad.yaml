@@ -1,0 +1,54 @@
+openapi: 3.1.0
+info:
+  title: Bad API
+  version: v2
+servers:
+  - url: http://api.example.com
+paths:
+  /v2/create-policy/{policy_id}:
+    post:
+      operationId: Create_Policy
+      tags: [Policies]
+      parameters:
+        - name: policy_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                holder_name: { type: string }
+      responses:
+        '200':
+          description: ok
+        '404':
+          description: not found
+          content:
+            application/json:
+              schema: { type: object, properties: { msg: { type: string, maxLength: 10 } } }
+  /Policies:
+    get:
+      operationId: listPolicies
+      summary: Lista
+      tags: [Policies]
+      responses:
+        '200':
+          description: ok
+          content:
+            text/plain:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    status: { type: string, enum: [active, cancelled] }
+                    count: { type: integer }
+components:
+  securitySchemes:
+    key:
+      type: apiKey
+      in: query
+      name: apikey

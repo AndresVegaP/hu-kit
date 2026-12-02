@@ -1,0 +1,6 @@
+node_modules/
+docs/local/
+/.ai/
+**/_ai/
+.DS_Store
+Thumbs.db

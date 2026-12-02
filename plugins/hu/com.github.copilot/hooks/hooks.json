@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "powershell": "$r = if ($env:PLUGIN_ROOT) { $env:PLUGIN_ROOT } else { '${PLUGIN_ROOT}' }; $s = Join-Path $r 'scripts/hooks/despachador.mjs'; if (Test-Path -LiteralPath $s) { node $s sessionStart } else { '{}' }",
+        "bash": "s=\"${PLUGIN_ROOT:-}/scripts/hooks/despachador.mjs\"; if [ -f \"$s\" ]; then node \"$s\" sessionStart; else echo '{}'; fi",
+        "timeoutSec": 15
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "powershell": "$r = if ($env:PLUGIN_ROOT) { $env:PLUGIN_ROOT } else { '${PLUGIN_ROOT}' }; $s = Join-Path $r 'scripts/hooks/despachador.mjs'; if (Test-Path -LiteralPath $s) { node $s preToolUse } else { '{}' }",
+        "bash": "s=\"${PLUGIN_ROOT:-}/scripts/hooks/despachador.mjs\"; if [ -f \"$s\" ]; then node \"$s\" preToolUse; else echo '{}'; fi",
+        "timeoutSec": 30
+      }
+    ],
+    "agentStop": [
+      {
+        "type": "command",
+        "powershell": "$r = if ($env:PLUGIN_ROOT) { $env:PLUGIN_ROOT } else { '${PLUGIN_ROOT}' }; $s = Join-Path $r 'scripts/hooks/despachador.mjs'; if (Test-Path -LiteralPath $s) { node $s agentStop } else { '{}' }",
+        "bash": "s=\"${PLUGIN_ROOT:-}/scripts/hooks/despachador.mjs\"; if [ -f \"$s\" ]; then node \"$s\" agentStop; else echo '{}'; fi",
+        "timeoutSec": 900
+      }
+    ]
+  }
+}

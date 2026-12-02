@@ -1,0 +1,92 @@
+openapi: 3.0.3
+info:
+  title: Policies API
+  description: Un solo documento con v1 legacy y v2 clean, como lo generan muchos repos
+  version: 2.0.0
+  contact: { name: Owners, email: owners@example.com }
+servers:
+  - url: https://api.example.com
+security:
+  - bearerAuth: []
+tags:
+  - name: Policies
+    description: Pólizas
+paths:
+  /api/v1/policies/{id}:
+    get:
+      tags: [Policies]
+      summary: Legacy
+      description: Endpoint legacy con deuda conocida
+      operationId: getPolicyV1
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, format: int32 }
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LegacyPolicy' }
+        '500': { $ref: '#/components/responses/Problem' }
+  /v2/policies/{policyId}:
+    get:
+      tags: [Policies]
+      summary: Obtiene una póliza
+      description: Detalle
+      operationId: getPolicy
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - name: policyId
+          in: path
+          required: true
+          description: Id
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Policy' }
+              example: { policyId: 3fa85f64-5717-4562-b3fc-2c963f66afa6 }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '500': { $ref: '#/components/responses/Problem' }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+  parameters:
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      description: Correlación
+      schema: { type: string, format: uuid }
+  responses:
+    Problem:
+      description: Error
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    Problem:
+      type: object
+      properties:
+        type: { type: string, maxLength: 2048 }
+        title: { type: string, maxLength: 200 }
+        status: { type: integer, format: int32 }
+    Policy:
+      type: object
+      properties:
+        policyId: { type: string, format: uuid }
+    LegacyPolicy:
+      type: object
+      properties:
+        policy_number: { type: string }
+        holder: { $ref: '#/components/schemas/LegacyHolder' }
+    LegacyHolder:
+      type: object
+      properties:
+        full_name: { type: string }

@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "repo-profile.schema.json",
+  "title": "Perfil del repositorio",
+  "description": "Fuente de verdad que leen los agentes para saber dónde está el código, qué zonas existen (v1 legacy, v2 clean...) y dónde vive la documentación de cada HU. Lo propone 'repo.mjs detect' y lo confirma un humano (confirmed=true). Los agentes no deben inferir nada de esto por su cuenta.",
+  "type": "object",
+  "required": ["version", "confirmed", "workspaceRoot", "docs", "projects"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "confirmed": {
+      "type": "boolean",
+      "description": "false mientras sea una propuesta. Los agentes se niegan a trabajar con un perfil sin confirmar."
+    },
+    "generatedAt": { "type": "string" },
+    "workspaceRoot": { "type": "string", "description": "Carpeta abierta en el IDE. Todas las rutas del perfil son relativas a ella." },
+    "gitRoot": { "type": ["string", "null"], "description": "Raíz de git relativa al workspace ('.' si coinciden, '..' si el workspace está dentro)." },
+    "docs": {
+      "type": "object",
+      "required": ["root", "sprintDir", "huDir", "aiSubdir"],
+      "additionalProperties": false,
+      "properties": {
+        "root": { "type": ["string", "null"], "description": "Carpeta de documentación, p. ej. 'docs'." },
+        "sprintDir": { "$ref": "#/$defs/namePattern" },
+        "huDir": { "$ref": "#/$defs/namePattern" },
+        "aiSubdir": { "type": "string", "description": "Subcarpeta dentro de cada HU para los archivos de máquina (plan.json, trace.json...)." },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/project" }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "namePattern": {
+      "type": "object",
+      "required": ["template", "regex", "examples"],
+      "additionalProperties": false,
+      "properties": {
+        "template": {
+          "type": ["string", "null"],
+          "description": "Plantilla para crear nombres nuevos. Sprint: {n1},{n2},... = números del IterationPath. HU: {id}, {slug}."
+        },
+        "regex": { "type": ["string", "null"], "description": "Regex para reconocer nombres existentes. En huDir, el grupo 1 es el id." },
+        "examples": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": ["name", "root", "stack", "commands", "zones"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "Único en el perfil: lo usan --project y el reporte del gate (con nombres repetidos el gate da config-error)." },
+        "root": { "type": "string", "description": "Raíz real del código (donde está el .sln/.slnx o el package.json), p. ej. 'API_repo'." },
+        "kind": { "enum": ["api", "library", "tooling", "unknown"] },
+        "stack": { "enum": ["dotnet", "node"] },
+        "entry": { "type": ["string", "null"], "description": ".sln/.slnx o package.json principal." },
+        "testRunner": { "type": ["string", "null"] },
+        "packageManager": { "type": ["string", "null"] },
+        "csprojs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "kind"],
+            "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string" },
+              "kind": { "enum": ["web", "test", "library"] },
+              "targetFramework": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "commands": {
+          "type": "object",
+          "description": "Se ejecutan con cwd = root del proyecto: build, test (obligatorio para el gate), format, lint, e2e, architecture y coverage (corre los tests con cobertura y deja coverageReport; lo usa el paso coverage del gate en modo full).",
+          "additionalProperties": { "type": ["string", "null"] }
+        },
+        "coverageReport": {
+          "type": ["string", "null"],
+          "description": "Reporte que deja commands.coverage, relativo al root del proyecto: Cobertura XML, lcov.info o coverage-summary.json de Istanbul. Admite globs (p. ej. '**/TestResults/coverage.cobertura.xml', uno por proyecto de tests). El gate solo cuenta los reportes que dejó esa corrida y no los incluye en su huella."
+        },
+        "coverageMin": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Cobertura mínima de líneas (%) de este proyecto. Sin valor manda gate.coberturaMinima de config/equipo.json (90 por defecto)."
+        },
+        "openapiSpecs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Contratos OpenAPI versionados en el repo, relativos al workspace. Idealmente uno por zona (v1.json, v2.json). El paso contrato del gate compara cada uno con su versión en la base del diff: sin oasdiff en el PATH, solo los JSON."
+        },
+        "zones": {
+          "type": "array",
+          "description": "Se evalúan en orden; gana la primera zona cuyo glob coincide. La zona comodín va al final.",
+          "items": { "$ref": "#/$defs/zone" }
+        },
+        "crossZoneRules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "allowed"],
+            "additionalProperties": false,
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "allowed": { "enum": [true, false, "with-review"] },
+              "reason": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "zone": {
+      "type": "object",
+      "required": ["id", "architecture", "paths", "routePrefixes", "confidence", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "p. ej. 'v1', 'v2', 'shared', 'main'." },
+        "architecture": {
+          "enum": ["clean", "legacy", "shared"],
+          "description": "clean = reglas estrictas de capas; legacy = no empeorar y respetar convenciones locales; shared = transversal."
+        },
+        "defaultForNew": { "type": "boolean", "description": "Zona donde van los endpoints nuevos si la HU no dice otra cosa." },
+        "catchAll": { "type": "boolean", "description": "true si abarca todo lo que no cae en otra zona del proyecto." },
+        "paths": { "type": "array", "items": { "type": "string" }, "description": "Globs relativos al workspace." },
+        "routePrefixes": { "type": "array", "items": { "type": "string" } },
+        "layers": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "domain": { "type": "array", "items": { "type": "string" } },
+            "application": { "type": "array", "items": { "type": "string" } },
+            "infrastructure": { "type": "array", "items": { "type": "string" } },
+            "presentation": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "evidence": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

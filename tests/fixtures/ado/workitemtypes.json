@@ -1,0 +1,11 @@
+{
+  "count": 6,
+  "value": [
+    { "name": "Bug", "referenceName": "Microsoft.VSTS.WorkItemTypes.Bug" },
+    { "name": "Epic", "referenceName": "Microsoft.VSTS.WorkItemTypes.Epic" },
+    { "name": "Feature", "referenceName": "Microsoft.VSTS.WorkItemTypes.Feature" },
+    { "name": "Task", "referenceName": "Microsoft.VSTS.WorkItemTypes.Task" },
+    { "name": "Test Case", "referenceName": "Microsoft.VSTS.WorkItemTypes.TestCase" },
+    { "name": "User Story", "referenceName": "Microsoft.VSTS.WorkItemTypes.UserStory" }
+  ]
+}

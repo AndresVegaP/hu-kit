@@ -1,0 +1,53 @@
+{
+  "$comentario": "Comentarios que devuelve el GET workItems/<id>/comments simulado, por id de work item, en el orden en que se crearon. El 3 está borrado: el servidor lo devuelve igual y ado.mjs lo descarta.",
+  "1234": [
+    {
+      "workItemId": 1234,
+      "id": 1,
+      "version": 1,
+      "text": "<div>Preguntas para el PO:</div><ol><li>&iquest;La lista se ordena por fecha de vencimiento o de emisi&oacute;n?</li><li>&iquest;Qu&eacute; responde el endpoint si el cliente no existe?</li></ol>",
+      "createdBy": { "displayName": "Ana Pérez", "uniqueName": "ana.perez@ejemplo.com", "id": "6b2f9d3e-0000-4000-8000-000000000001" },
+      "createdDate": "2026-11-22T10:00:00.000Z",
+      "modifiedBy": { "displayName": "Ana Pérez", "uniqueName": "ana.perez@ejemplo.com", "id": "6b2f9d3e-0000-4000-8000-000000000001" },
+      "modifiedDate": "2026-11-22T10:00:00.000Z",
+      "isDeleted": false
+    },
+    {
+      "workItemId": 1234,
+      "id": 2,
+      "version": 1,
+      "text": "<p>P1: se ordena por <b>fecha de vencimiento</b>.</p><p>P2: si el cliente no existe, 404.</p>",
+      "createdBy": { "displayName": "Pablo Ruiz", "uniqueName": "pablo.ruiz@ejemplo.com", "id": "6b2f9d3e-0000-4000-8000-000000000003" },
+      "createdDate": "2026-11-23T09:15:00.000Z",
+      "modifiedDate": "2026-11-23T09:15:00.000Z",
+      "isDeleted": false
+    },
+    {
+      "workItemId": 1234,
+      "id": 3,
+      "version": 2,
+      "text": "<div>Comentario borrado.</div>",
+      "createdBy": { "displayName": "Pablo Ruiz", "uniqueName": "pablo.ruiz@ejemplo.com", "id": "6b2f9d3e-0000-4000-8000-000000000003" },
+      "createdDate": "2026-11-23T12:00:00.000Z",
+      "isDeleted": true
+    },
+    {
+      "workItemId": 1234,
+      "id": 4,
+      "version": 1,
+      "text": "<div><a href=\"#\" data-vss-mention=\"version:2.0,6b2f9d3e-0000-4000-8000-000000000001\">@Ana P&eacute;rez</a> confirmado: no se toca el endpoint existente.</div>",
+      "createdBy": { "displayName": "Pablo Ruiz", "uniqueName": "pablo.ruiz@ejemplo.com", "id": "6b2f9d3e-0000-4000-8000-000000000003" },
+      "createdDate": "2026-11-24T16:30:00.000Z",
+      "isDeleted": false
+    },
+    {
+      "workItemId": 1234,
+      "id": 5,
+      "version": 1,
+      "text": "<div>Visto.&nbsp;</div>",
+      "createdBy": { "displayName": "Luis Gómez", "uniqueName": "luis.gomez@ejemplo.com", "id": "6b2f9d3e-0000-4000-8000-000000000002" },
+      "createdDate": "2026-11-25T08:00:00.000Z",
+      "isDeleted": false
+    }
+  ]
+}

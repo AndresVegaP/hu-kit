@@ -1,0 +1,10 @@
+[
+  {
+    "accion": "POST https://qa.ejemplo.com/api/v2/pagos/pendientes\nAuthorization: Bearer <token-de-prueba>\nx-transaction-id: 00000000-0000-4000-8000-000000000000\n{\n  \"clienteId\": 42\n}",
+    "esperado": "200 OK\n{\n  \"pagos\": [],\n  \"mensaje\": \"Sin pagos <pendientes>\"\n}"
+  },
+  {
+    "accion": "Revisar que la respuesta no cambie el contrato existente",
+    "esperado": ""
+  }
+]

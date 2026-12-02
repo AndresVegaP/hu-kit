@@ -1,0 +1,9 @@
+{"data":{"repository":{"pullRequest":{"reviewThreads":{"pageInfo":{"hasNextPage":true,"endCursor":"Y3Vyc29yOjI="},"nodes":[
+  {"id":"PRRT_kwDOAbc001","isResolved":false,"isOutdated":false,"path":"src/Clientes/Api/ClientesController.cs","line":27,"originalLine":27,"comments":{"nodes":[
+    {"author":{"login":"revisora"},"body":"¿Por qué no se valida el documento antes de guardar?"},
+    {"author":{"login":"dev-prueba"},"body":"Lo agrego."}
+  ]}},
+  {"id":"PRRT_kwDOAbc002","isResolved":true,"isOutdated":false,"path":"src/Clientes/Dominio/Cliente.cs","line":12,"originalLine":12,"comments":{"nodes":[
+    {"author":{"login":"revisora"},"body":"Nombre de la propiedad en español, por favor."}
+  ]}}
+]}}}}}
