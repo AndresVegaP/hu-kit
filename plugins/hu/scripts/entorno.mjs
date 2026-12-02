@@ -23,7 +23,7 @@
 // Salida: JSON en stdout. Exit 0 si pudo responder, aunque falten herramientas (lo dice `ok`) · 1 uso ·
 // 2 configuración (equipo.json ilegible o inexistente cuando se pidió uno).
 
-import { readFileSync, realpathSync, statSync, accessSync, constants } from 'node:fs';
+import { readFileSync, realpathSync, statSync, lstatSync, accessSync, constants } from 'node:fs';
 import { delimiter, dirname, join, normalize, resolve } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -169,7 +169,16 @@ function esArchivoEjecutable(p) {
     if (!statSync(p).isFile()) return false;
     if (!WIN) accessSync(p, constants.X_OK);
     return true;
-  } catch {
+  } catch (e) {
+    // En Windows, los alias de ejecución de aplicaciones (por ejemplo WindowsApps\pwsh.exe, de PowerShell 7
+    // instalado como MSIX o desde la Microsoft Store) son puntos de reanálisis que stat no sigue (EACCES),
+    // aunque se pueden ejecutar. Se reconocen con lstat y access.
+    if (WIN && ['EACCES', 'EPERM', 'UNKNOWN'].includes(e?.code)) {
+      try {
+        const l = lstatSync(p);
+        if (l.isSymbolicLink() || l.isFile()) { accessSync(p); return true; }
+      } catch { /* no está */ }
+    }
     return false;
   }
 }

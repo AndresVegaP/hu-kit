@@ -1,7 +1,7 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -383,4 +383,20 @@ test('argumentos: desconocidos son uso (exit 1) y una configuración rota es exi
   r = correr([], entorno(null, { HU_EQUIPO_CONFIG: config('{ roto') }));
   assert.equal(r.code, 2);
   assert.match(r.json.error, /no es JSON válido/);
+});
+
+// Los alias de ejecución de aplicaciones de Windows (WindowsApps\pwsh.exe de PowerShell 7 como MSIX, apps de la
+// Microsoft Store) no se pueden leer con stat (EACCES), pero se ejecutan. Antes, entorno.mjs los daba por ausentes.
+test('Windows: un alias de ejecución de aplicaciones (WindowsApps) cuenta como presente', { skip: !WIN && 'solo Windows' }, (t) => {
+  const dir = join(process.env.LOCALAPPDATA ?? '', 'Microsoft', 'WindowsApps');
+  let alias = null;
+  try {
+    for (const n of readdirSync(dir)) {
+      if (!n.toLowerCase().endsWith('.exe')) continue;
+      try { statSync(join(dir, n)); } catch (e) { if (e.code === 'EACCES') { alias = n; break; } }
+    }
+  } catch { /* sin la carpeta */ }
+  if (!alias) { t.skip('esta máquina no tiene alias de ejecución de aplicaciones'); return; }
+  const nombre = alias.replace(/\.exe$/i, '');
+  assert.equal(buscarEjecutable(nombre, { PATH: dir, PATHEXT: '.EXE' })?.toLowerCase(), join(dir, alias).toLowerCase());
 });
