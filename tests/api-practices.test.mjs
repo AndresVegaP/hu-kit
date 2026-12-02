@@ -155,4 +155,9 @@ test('Windows: desde una carpeta con nombre corto 8.3 (RUNNER~1) el lint da lo m
   const r = lint(corto, '--spec', 'api.yaml');
   assert.equal(r.code, 0, JSON.stringify(r.json));
   assert.equal(r.json.status, 'pass');
+  // Un contrato que no existe dice "No existe" (con la ruta larga), no que la ruta tiene «~».
+  const falta = lint(corto, '--spec', 'no-existe.yaml');
+  assert.equal(falta.code, 2);
+  assert.match(falta.json.error, /No existe/);
+  assert.doesNotMatch(falta.json.error, /~/);
 }));

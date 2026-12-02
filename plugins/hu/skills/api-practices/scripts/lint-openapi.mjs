@@ -47,7 +47,12 @@ function parseArgs(argv) {
 // Ruta real y larga. En Windows expande los nombres cortos 8.3 (por ejemplo RUNNER~1): Spectral no resuelve
 // los $ref de un documento cuya ruta tiene «~», porque lo lee como escape de JSON Pointer (~1 = /, ~0 = ~),
 // y entonces marca todos los components como sin usar y las zonas salen mal.
-const canonica = (p) => { try { return realpathSync.native(p); } catch { return resolve(p); } };
+// Si el archivo no existe, se normaliza la carpeta que lo contiene (el error "No existe" sale después, con la ruta larga).
+const canonica = (p) => {
+  const abs = resolve(p);
+  try { return realpathSync.native(abs); } catch { /* no existe */ }
+  try { return join(realpathSync.native(dirname(abs)), basename(abs)); } catch { return abs; }
+};
 
 const list = (v) => (v === undefined || v === true ? [] : [].concat(v));
 const toPosix = (p) => p.split(sep).join('/');
@@ -169,7 +174,7 @@ const failOn = flags['fail-on'] === 'error' ? 0 : 1;
 const ruleset = canonica(typeof flags.ruleset === 'string' ? resolve(flags.ruleset) : DEFAULT_RULESET);
 // Con un «~» que sigue ahí después de canonica (es parte real del nombre), Spectral daría resultados falsos.
 for (const p of [...specs, ruleset]) {
-  if (p.includes('~')) {
+  if (p.includes('~') && existsSync(p)) {
     done({ status: 'config-error', error: `La ruta ${p} tiene «~». Spectral no resuelve los $ref en esas rutas (los lee como escapes de JSON Pointer), así que el lint daría resultados falsos. Mueve el repo o el plugin a una carpeta sin «~».` }, 2);
   }
 }
